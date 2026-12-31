@@ -247,8 +247,8 @@ tr[data-row]{cursor:pointer}tr[data-row]:hover td{background:var(--soft)}
     <div class="panel" id="staffTable">
       <div class="panel-head"><h2 data-i18n="employeeList"></h2></div>
       <div class="tablewrap"><table><thead><tr>
-        <th class="sticky-s" data-i18n="name"></th><th class="c-hide" data-i18n="iqama"></th><th class="c-hide" data-i18n="sponsor"></th><th data-i18n="status"></th>
-        <th class="c-doc" data-i18n="iqamaExp"></th><th class="c-doc" data-i18n="muqeemExp"></th><th class="c-doc" data-i18n="ajeerExp"></th><th class="c-doc" data-i18n="seExp"></th><th class="c-doc" data-i18n="qiwaExp"></th><th class="c-doc" data-i18n="insuranceExp"></th>
+        <th class="sticky-s" data-i18n="name"></th><th class="c-hide" data-i18n="iqama"></th><th class="c-hide" data-i18n="sponsor"></th>
+        <th class="c-doc" data-i18n="iqamaExp"></th><th class="c-doc" data-i18n="muqeemExp"></th><th class="c-doc" data-i18n="ajeerExp"></th><th class="c-doc" data-i18n="seExp"></th>
         <th class="sticky-e" data-i18n="actions"></th></tr></thead><tbody id="staffRows"></tbody></table></div>
     </div>
     <div id="emptyState" class="empty hidden" data-i18n="noRecords"></div>
@@ -817,17 +817,19 @@ function renderStaffBoard(shown){
   $("staffBoard").innerHTML=boardHtml(cols.map(([c,k,l])=>[c,tr(k),l.map(staffCard)]));
  }else $("staffBoard").innerHTML="";
 }
+/* Document dates shown in the employee table, in the order of its headings */
+const REGISTER_DOCS=DOCS.filter(([,key])=>!["qiwaExp","insuranceExp"].includes(key)).map(([col])=>col);
 function renderRows(){
  const shown=sortStaff(filteredStaff());
  renderStaffControls();renderStaffBoard(shown);
  $("recordCount").textContent=`${shown.length} / ${staff.length} ${tr("records")}`;
  $("emptyState").classList.toggle("hidden",shown.length>0);
  $("staffRows").innerHTML=shown.map(({s})=>{
-  const [cls,txt]=statusFor(s),id=escapeHtml(s._id);
+  const id=escapeHtml(s._id);
   return `<tr data-row="${id}">
    <td class="sticky-s"><div class="person"><div class="avatar">${escapeHtml(initials(s["Name"]))}</div><div class="pname"><button class="linklike" data-emp="open" data-id="${id}">${escapeHtml(s["Name"])}</button><div class="sub">${escapeHtml(s["Nationality"]||"")}</div></div></div></td>
    <td class="c-hide">${escapeHtml(s["Iqama No."]||"—")}</td><td class="c-hide" style="white-space:normal;min-width:110px">${escapeHtml(s["Sponsor"]||"—")}</td>
-   <td><span class="pill ${cls}">${txt}</span></td>${DOCS.map(([col])=>`<td class="c-doc">${cellDate(s,col)}</td>`).join("")}
+   ${REGISTER_DOCS.map(col=>`<td class="c-doc">${cellDate(s,col)}</td>`).join("")}
    <td class="sticky-e"><div class="table-actions"><button class="btn ghost small" data-emp="open" data-id="${id}">${tr("open")}</button><button class="btn danger small c-hide" data-emp="delete" data-id="${id}">${tr("delete")}</button></div></td>
   </tr>`;
  }).join("");
