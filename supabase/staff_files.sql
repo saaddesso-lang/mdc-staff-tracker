@@ -8,7 +8,8 @@ create table public.staff_files (
   id uuid primary key default gen_random_uuid(),
   -- Null once the employee is deleted. The app then removes the stored file and this row.
   staff_id uuid references public.staff(id) on delete set null,
-  kind text not null check (kind in ('iqama', 'muqeem', 'ajeer', 'se', 'qiwa', 'insurance', 'other')),
+  -- 'photo' is the employee's profile photo; the newest one is shown
+  kind text not null check (kind in ('iqama', 'muqeem', 'ajeer', 'se', 'qiwa', 'insurance', 'other', 'photo')),
   file_name text not null check (length(btrim(file_name)) between 1 and 200),
   path text not null unique,
   size integer not null check (size > 0),
