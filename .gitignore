@@ -3,3 +3,5 @@
 *.csv
 seed.sql
 .env*
+*.png
+*.jpg
