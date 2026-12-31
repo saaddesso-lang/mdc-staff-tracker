@@ -5,3 +5,4 @@ seed.sql
 .env*
 *.png
 *.jpg
+!icons/*.png
