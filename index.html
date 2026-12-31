@@ -496,7 +496,7 @@ async function loadData(){
  staff=s.map(fromRow);profiles=p;changes=c;render();
 }
 function reloadSoon(){clearTimeout(reloadTimer);reloadTimer=setTimeout(()=>loadData().catch(e=>{console.error(e);setLive(false)}),250)}
-function setLive(on){live=on;const el=$("liveState");el.textContent=tr(on?"live":"reconnecting");el.className="pill "+(on?"green":"amber")}
+function setLive(on){live=on;const el=$("liveState");el.textContent=tr(on?"live":"reconnecting");el.classList.toggle("green",on);el.classList.toggle("amber",!on)}
 function subscribe(){
  channel=db.channel("team");
  ["staff","staff_changes","profiles"].forEach(table=>channel.on("postgres_changes",{event:"*",schema:"public",table},reloadSoon));
