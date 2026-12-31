@@ -5,27 +5,151 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MDC Staff Tracker</title>
 <style>
-:root{--navy:#12243a;--navy2:#1d3552;--blue:#2864dc;--bg:#f3f6fb;--ink:#192638;--muted:#65748a;--line:#e4eaf2;--white:#fff;--red:#c53535;--redbg:#fff0f0;--amber:#a96000;--amberbg:#fff5df;--green:#16804a;--greenbg:#e9f8f0;--shadow:0 14px 40px rgba(24,43,69,.09)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{background:linear-gradient(112deg,var(--navy),var(--navy2));color:#fff;padding:22px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:13px}.brandmark{width:44px;height:44px;border-radius:13px;background:#e6efff;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:19px}.brand h1{font-size:21px;margin:0 0 4px}.brand p{margin:0;color:#b9c8d9;font-size:12px}.top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.top-actions select{background:#fff;color:#1b2b40;border:0;border-radius:9px;padding:9px 11px}.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:650;display:inline-flex;align-items:center;gap:7px}.btn.primary{background:var(--blue);color:#fff}.btn.white{background:#fff;color:#172b44}.btn.ghost{background:#edf2f8;color:#34465d}.btn.danger{background:var(--redbg);color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed}.shell{max-width:1500px;margin:0 auto;padding:24px clamp(14px,3vw,38px) 60px}.notice{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 14px;color:#5d6d81;font-size:12px;margin-bottom:13px;line-height:1.55}.tabs{display:flex;gap:8px;margin-bottom:20px}.tab{border:0;border-radius:9px;background:transparent;color:#67758a;padding:11px 15px;font-weight:700}.tab.active{background:#e6edff;color:#204da5}.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:20px}.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 18px;box-shadow:0 3px 13px rgba(24,43,69,.025)}.kpi .label{color:var(--muted);font-size:12px;font-weight:650}.kpi .value{font-size:28px;font-weight:800;letter-spacing:-.7px;margin-top:7px}.kpi .hint{font-size:11px;color:#8793a3;margin-top:3px}.grid2{display:grid;grid-template-columns:1.12fr .88fr;gap:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 13px rgba(24,43,69,.025);overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h2{margin:0;font-size:15px}.panel-body{padding:15px 18px}.alert-list{display:flex;flex-direction:column;gap:9px}.alert-item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 11px;border-radius:10px;background:#f8fafd}.alert-item strong{display:block;font-size:13px}.alert-item small{color:var(--muted);font-size:11px}.pill{display:inline-flex;align-items:center;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:750;white-space:nowrap}.pill.red{background:var(--redbg);color:var(--red)}.pill.amber{background:var(--amberbg);color:var(--amber)}.pill.green{background:var(--greenbg);color:var(--green)}.pill.gray{background:#eef1f5;color:#5e6b7b}.barrow{display:grid;grid-template-columns:150px 1fr 34px;gap:10px;align-items:center;margin:12px 0;font-size:12px}.bartrack{height:8px;border-radius:20px;background:#edf1f6;overflow:hidden}.barfill{height:100%;border-radius:20px;background:#3c72dc}.barcount{text-align:end;color:var(--muted);font-weight:700}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{border:1px solid #dce4ee;background:#fff;padding:10px 11px;border-radius:9px;color:#1d2b3f;min-width:145px}.toolbar input.search{flex:1;min-width:230px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:1050px}th{background:#f6f8fb;color:#6c7a8d;text-align:start;font-size:10px;text-transform:uppercase;letter-spacing:.045em;padding:12px 13px;white-space:nowrap;border-bottom:1px solid var(--line)}td{padding:12px 13px;border-bottom:1px solid #edf1f5;font-size:12px;vertical-align:middle;white-space:nowrap}tbody tr:hover{background:#f9fbff}.person{display:flex;align-items:center;gap:9px}.avatar{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#eaf0ff;color:#2754a8;font-size:11px;font-weight:800;flex-shrink:0}.pname{font-weight:750;color:#23344c}.sub{font-size:10px;color:#8a96a6;margin-top:3px}.muted{color:#8894a5}.table-actions{display:flex;gap:5px}.empty{padding:34px;text-align:center;color:var(--muted);font-size:13px}.section-title{font-size:16px;font-weight:800;margin:0 0 14px}.hidden{display:none!important}.auth{max-width:400px;margin:48px auto;padding:0 14px}.auth .field{margin-bottom:14px}.auth .btn{width:100%;justify-content:center}.auth-error{color:var(--red);font-size:12px;min-height:18px;margin:4px 0 8px}.cred{font:600 16px ui-monospace,Consolas,monospace;direction:ltr;display:inline-block;user-select:all}#accountRows td{white-space:normal}.field input:disabled,.field textarea:disabled{background:#f3f5f8;color:#7b8797}.overlay{position:fixed;inset:0;background:rgba(9,22,39,.56);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.overlay.open{display:flex}.modal{width:min(920px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:var(--shadow)}.modal-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:#fff;z-index:2}.modal-head h2{font-size:16px;margin:0}.modal-body{padding:18px 20px}.modal-foot{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:13px 20px;display:flex;justify-content:flex-end;gap:8px}.form-section{font-size:12px;font-weight:800;color:#31517d;margin:13px 0 10px;padding-bottom:7px;border-bottom:1px solid #e8edf4}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field label{display:block;font-size:11px;font-weight:700;color:#65748a;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;border:1px solid #dce4ee;border-radius:8px;padding:9px 10px;outline:none;background:#fff;color:#1c2a3c}.field input:focus,.field textarea:focus{border-color:#7195e7;box-shadow:0 0 0 3px #e8efff}.field textarea{min-height:72px;resize:vertical}.detailgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.detailitem{background:#f7f9fc;border-radius:9px;padding:11px}.detailitem small{display:block;color:#7b899b;font-size:10px;margin-bottom:5px}.detailitem strong{font-size:12px;overflow-wrap:anywhere}.toast{position:fixed;bottom:20px;inset-inline-end:20px;background:#16283f;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;z-index:80;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.footer-note{font-size:11px;color:#8793a3;margin-top:18px;line-height:1.6}.lang-ar{font-family:"Segoe UI",Tahoma,Arial,sans-serif}.lang-ur{font-family:"Noto Nastaliq Urdu","Segoe UI",Tahoma,Arial,sans-serif}
-@media(max-width:1050px){.kpis{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}}@media(max-width:700px){.topbar{padding:16px}.brand h1{font-size:18px}.top-actions{width:100%}.top-actions .btn{flex:1;justify-content:center}.shell{padding:16px 12px 40px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpi{padding:13px}.kpi .value{font-size:23px}.formgrid,.detailgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar input.search{min-width:100%}.tabs{margin-bottom:14px}.tab{flex:1}.modal-body{padding:14px}}
-@media(max-width:420px){.formgrid,.detailgrid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+:root{--bg:#f6f2ea;--card:#fffdf9;--soft:#f6efe5;--line:#e8ddcf;--ink:#2a211d;--muted:#786a60;--brand:#a4522d;--brand2:#c4754d;--brand-ink:#96471f;--track:#e6ddd1;--side:#2e2522;--red:#b91c1c;--redbg:#fdeaea;--amber:#d97706;--amber-ink:#9a5200;--amberbg:#fdf0d9;--green:#15803d;--green-ink:#12693a;--greenbg:#e5f4ea;--gray-ink:#66594f;--graybg:#eee7dd;--shadow:0 2px 10px rgba(70,45,25,.07)}
+:root[data-theme=dark]{--bg:#1e1816;--card:#2a221f;--soft:#352b27;--line:#443832;--ink:#f5ede4;--muted:#b9a99c;--brand:#b8633b;--brand2:#cd825a;--brand-ink:#e59a72;--track:#4a3e38;--side:#17110f;--red:#e04848;--redbg:#4a2323;--amber:#c4951c;--amber-ink:#f0c661;--amberbg:#44351a;--green:#157f45;--green-ink:#7fd3a0;--greenbg:#1d3a2a;--gray-ink:#cbbcb0;--graybg:#3b302b;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+.hidden{display:none!important}.muted{color:var(--muted)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+/* sidebar */
+.side{position:fixed;inset-block:0;inset-inline-start:0;width:264px;background:var(--side);color:#e9ddd2;display:flex;flex-direction:column;padding:16px 14px;overflow-y:auto;z-index:40}
+.brand{display:flex;align-items:center;gap:12px;padding:0 4px 18px}
+.brandmark{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#c4754d,#96471f);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex-shrink:0}
+.brand strong{display:block;font-size:16px;color:#fff}.brand small{color:#b5a497;font-size:12px}
+.navhead{font-size:12px;color:#a39285;margin:14px 10px 6px}
+.nav{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#e2d5c9;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:600;text-align:start;margin-bottom:3px}
+.nav:hover{background:#3d322d}.nav.active{background:linear-gradient(100deg,#96471f,#bd6c44);color:#fff}
+.nav .count{margin-inline-start:auto;background:#463a34;color:#e9ddd2;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700}.nav .count.alert{background:#d93636;color:#fff}
+.sidefoot{margin-top:auto;padding-top:16px}
+.sidecard{border:1px solid #51443d;background:#3a2f2a;border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sidecard small{color:#c3b3a6;font-size:12px;display:block}.sidecard strong{font-size:18px;color:#fff}
+.userbox{display:flex;align-items:center;gap:10px}.userbox>div:nth-child(2){min-width:0;flex:1}
+.userbox b{display:block;font-weight:600;font-size:13px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.userbox small{color:#c3b3a6;font-size:12px}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;font-size:12px;font-weight:700;flex-shrink:0}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;width:42px;height:42px;display:grid;place-items:center;flex-shrink:0}
+.side .iconbtn{background:#463a34;border-color:#51443d;color:#fff}
+.scrim{position:fixed;inset:0;background:rgba(20,12,8,.5);z-index:39;display:none}
+/* page */
+.page{min-height:100vh}.with-side{margin-inline-start:264px}
+.top{padding:20px 28px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:26px;margin:0}.top p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.top-actions{margin-inline-start:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top-actions select{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px}
+.menu{display:none}
+.shell{padding:22px 28px 50px;max-width:1500px}
+.btn{border:1px solid transparent;border-radius:12px;padding:10px 15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.btn svg.i{width:17px;height:17px}
+.btn.primary{background:linear-gradient(100deg,#96471f,#b8633b);color:#fff}.btn.ghost{background:var(--soft);border-color:var(--line)}
+.btn.danger{background:var(--redbg);color:var(--red);border-color:color-mix(in srgb,var(--red) 35%,transparent)}
+:root[data-theme=dark] .btn.danger,:root[data-theme=dark] .pill.red{color:#ffb0b0}
+.btn.small{padding:7px 12px;font-size:13px;border-radius:10px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);text-align:start;display:flex;flex-direction:column;justify-content:flex-start}
+.kpi:first-child{border-color:var(--brand2)}button.kpi:hover{border-color:var(--brand2)}
+.kpi span{display:block;font-size:14px;color:var(--muted);font-weight:600}.kpi b{display:block;font-size:34px;font-weight:800;margin:8px 0 6px;line-height:1.1}.kpi small{color:var(--muted);font-size:13px}
+.c-brand{color:var(--brand-ink)}.c-red{color:var(--red)}.c-amber{color:var(--amber-ink)}.c-green{color:var(--green-ink)}:root[data-theme=dark] .c-red{color:#ff8f8f}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:20px;align-items:start}.grid>.panel{height:100%}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);min-width:0}
+.panel-head{padding:17px 20px 4px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.panel-head h2{margin:0;font-size:16px}
+.panel-body{padding:12px 20px 18px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.legend i,.donut-legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-inline-end:6px;vertical-align:-1px}
+.prow{display:grid;grid-template-columns:minmax(110px,190px) 1fr 92px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13px}.prow:last-child{border:0}
+.prow .n{display:flex;gap:6px;white-space:nowrap;font-weight:600;min-width:0}.prow .n>:first-child{overflow:hidden;text-overflow:ellipsis}.prow .v{color:var(--muted);text-align:end;white-space:nowrap}
+.stack{display:flex;gap:2px;height:12px}.stack i{display:block;min-width:3px}.stack i:first-child{border-start-start-radius:4px;border-end-start-radius:4px}.stack i:last-child{border-start-end-radius:4px;border-end-end-radius:4px}
+.s-green{background:var(--green)}.s-amber{background:var(--amber)}.s-red{background:var(--red)}.s-track{background:var(--track)}
+.donut{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap;padding:10px 0}.donut-legend{display:grid;gap:11px;font-size:14px}
+.cols{display:flex;align-items:flex-end;gap:clamp(4px,1.2vw,16px);height:230px;padding-top:24px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0;font-size:12px}
+.col b{font-size:13px;margin-bottom:5px}.col i{display:block;width:100%;max-width:46px;border-radius:4px 4px 0 0;background:linear-gradient(var(--brand2),var(--brand))}.col span{color:var(--muted);margin-top:7px;white-space:nowrap}
+.list{display:flex;flex-direction:column}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border:0;border-bottom:1px dashed var(--line);background:none;width:100%;text-align:start}.item:last-child{border-bottom:0}
+button.item:hover strong{color:var(--brand-ink)}.item strong{display:block;font-size:14px}.item small{color:var(--muted);font-size:12.5px;display:block;margin-top:3px}
+.pill{display:inline-flex;align-items:center;border-radius:30px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.red{background:var(--redbg);color:var(--red)}.pill.amber{background:var(--amberbg);color:var(--amber-ink)}.pill.green{background:var(--greenbg);color:var(--green-ink)}.pill.gray{background:var(--graybg);color:var(--gray-ink)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input,.toolbar select{border:1px solid var(--line);background:var(--card);padding:10px 12px;border-radius:12px;min-width:130px;max-width:220px}.toolbar .search{flex:1;min-width:220px;max-width:none}
+/* tables: name and actions stay in view while the dates scroll */
+.tablewrap{overflow-x:auto;margin-top:10px;border-radius:0 0 16px 16px}table{border-collapse:separate;border-spacing:0;width:100%}
+th{color:var(--muted);text-align:start;font-size:12.5px;padding:10px 12px;white-space:nowrap;border-bottom:1px solid var(--line);background:var(--soft)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap;background:var(--card)}tr:last-child td{border-bottom:0}
+#staffRows tr{cursor:pointer}#staffRows tr:hover td{background:var(--soft)}
+.sticky-s{position:sticky;inset-inline-start:0;z-index:1}.sticky-e{position:sticky;inset-inline-end:0;z-index:1;border-inline-start:1px solid var(--line)}
+.person{display:flex;align-items:center;gap:10px}.pname{font-weight:700;white-space:normal;max-width:210px;min-width:130px}.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.linklike{border:0;background:none;padding:0;font-weight:700;text-align:start}.linklike:hover{color:var(--brand-ink);text-decoration:underline}
+.table-actions{display:flex;gap:6px}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+/* employee page */
+.hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:20px;margin-bottom:18px}.hero .avatar{width:64px;height:64px;font-size:21px}.hero h2{margin:0 0 6px;font-size:22px}.hero .acts{margin-inline-start:auto;display:flex;gap:9px;flex-wrap:wrap}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.doc{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--track);border-radius:14px;padding:15px 17px;box-shadow:var(--shadow)}.doc.red{border-inline-start-color:var(--red)}.doc.amber{border-inline-start-color:var(--amber)}.doc.green{border-inline-start-color:var(--green)}
+.doc span:first-child{color:var(--muted);font-weight:600;font-size:13px}.doc b{display:block;font-size:19px;margin:7px 0 9px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0}.facts div{padding:11px 0;border-bottom:1px dashed var(--line)}.facts dt{color:var(--muted);font-size:12.5px;margin-bottom:3px}.facts dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.stackcol{display:grid;gap:20px}
+/* forms */
+.overlay{position:fixed;inset:0;background:rgba(20,12,8,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.overlay.open{display:flex}
+.modal{width:min(920px,100%);max-height:92vh;overflow:auto;background:var(--card);border-radius:18px}
+.modal-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--card);z-index:2}.modal-head h2{font-size:17px;margin:0}
+.modal-body{padding:16px 20px}.modal-foot{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:13px 20px;display:flex;justify-content:flex-end;gap:8px}
+.form-section{font-weight:800;color:var(--brand-ink);margin:14px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:5px}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:var(--card)}.field textarea{min-height:72px;resize:vertical}.field input:disabled,.field textarea:disabled{background:var(--soft);color:var(--muted)}
+.auth{max-width:420px;margin:50px auto;padding:0 14px}.auth .field{margin-bottom:14px}.auth .btn{width:100%}.auth-error{color:var(--red);font-size:13px;min-height:20px;margin-bottom:8px}
+.cred{font:600 17px ui-monospace,Consolas,monospace;direction:ltr;display:inline-block;user-select:all}
+.toast{position:fixed;bottom:20px;inset-inline-end:20px;background:var(--side);color:#fff;border-radius:12px;padding:12px 16px;opacity:0;transform:translateY(12px);transition:.2s;z-index:80;pointer-events:none}.toast.show{opacity:1;transform:none}
+.tip{position:fixed;z-index:90;background:var(--side);color:#fff;border-radius:9px;padding:7px 11px;font-size:12.5px;pointer-events:none;white-space:pre-line;max-width:260px}
+.footer-note{font-size:12.5px;color:var(--muted);margin-top:12px}
+@media(max-width:1180px){.grid{grid-template-columns:1fr}.docs{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.side{transform:translateX(-105%);transition:transform .2s;visibility:hidden}[dir=rtl] .side{transform:translateX(105%)}.nav-open .side{transform:none!important;visibility:visible}.nav-open .scrim{display:block}.with-side{margin-inline-start:0}.menu{display:grid}.top{padding:14px 16px}.top h1{font-size:21px}.top-actions{margin:0;width:100%}.shell{padding:16px 14px 40px}}
+@media(max-width:700px){.c-doc{display:none}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:14px}.kpi b{font-size:27px}.kpis{gap:12px}.hero .acts{margin:0;width:100%}.col span{font-size:10.5px}.cols{gap:3px}.prow{grid-template-columns:100px 1fr 74px;gap:9px}.c-hide{display:none}.col:nth-child(even) span{visibility:hidden}.col span{overflow:visible}#staffRows .avatar{display:none}.pname{min-width:110px}td,th{padding:10px 9px}.top-actions .btn{padding:9px 11px;font-size:13px}}
+@media(max-width:480px){.formgrid,.facts,.docs{grid-template-columns:1fr}.toolbar select{flex:1}}
 </style>
+<script>document.documentElement.dataset.theme=localStorage.getItem("mdc_theme")||"light"</script>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand">
-    <div class="brandmark">MDC</div>
-    <div><h1 id="appTitle">MDC Staff Tracker</h1><p id="subtitle">Employee records & document expiry control</p></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2 .8 3.200 2.600 3.500 5.500"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.500 3.500-7 8-7s7.400 2.500 8 7"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+</svg>
+<aside class="side signed-in hidden" id="side">
+  <div class="brand"><div class="brandmark">MDC</div><div><strong id="appTitle"></strong><small id="subtitle"></small></div></div>
+  <nav>
+    <div class="admin-only hidden">
+      <div class="navhead" data-i18n="navWork"></div>
+      <button class="nav" data-view="overview"><svg class="i"><use href="#i-dash"/></svg><span data-i18n="dashboard"></span></button>
+      <button class="nav" data-view="employees"><svg class="i"><use href="#i-users"/></svg><span data-i18n="employees"></span><span class="count" id="navStaff"></span></button>
+      <button class="nav" data-view="documents"><svg class="i"><use href="#i-doc"/></svg><span data-i18n="docsNav"></span><span class="count alert" id="navDocs"></span></button>
+      <div class="navhead" data-i18n="navAdmin"></div>
+      <button class="nav" data-view="updates"><svg class="i"><use href="#i-clock"/></svg><span data-i18n="updates"></span></button>
+      <button class="nav" data-view="accounts"><svg class="i"><use href="#i-key"/></svg><span data-i18n="accounts"></span></button>
+    </div>
+    <div class="employee-only hidden"><button class="nav" data-view="mine"><svg class="i"><use href="#i-user"/></svg><span data-i18n="myRecord"></span></button></div>
+  </nav>
+  <div class="sidefoot">
+    <div class="sidecard" id="sideCard"></div>
+    <div class="userbox"><div class="avatar" id="userAvatar"></div><div><b id="userName" dir="ltr" style="text-align:start"></b><small id="userRole"></small></div><button class="iconbtn" id="signOutBtn"><svg class="i"><use href="#i-out"/></svg></button></div>
   </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="page" id="page">
+<header class="top">
+  <button class="iconbtn menu signed-in hidden" id="menuBtn"><svg class="i"><use href="#i-menu"/></svg></button>
+  <div><h1 id="pageTitle"></h1><p id="pageSub"></p></div>
   <div class="top-actions">
-    <select id="language" aria-label="Language">
-      <option value="en">English</option><option value="ar">العربية</option><option value="ur">اردو</option><option value="zh">中文</option>
-    </select>
     <span class="pill amber signed-in hidden" id="liveState"></span>
-    <button class="btn white admin-only hidden" id="importBtn">⇧ <span data-i18n="import">Import Excel</span></button>
-    <button class="btn white admin-only hidden" id="exportBtn">⇩ <span data-i18n="export">Export Excel</span></button>
-    <button class="btn primary admin-only hidden" id="addBtn">＋ <span data-i18n="add">Add employee</span></button>
-    <button class="btn white signed-in hidden" id="signOutBtn" data-i18n="signOut">Sign out</button>
+    <select id="language" aria-label="Language"><option value="en">English</option><option value="ar">العربية</option><option value="ur">اردو</option><option value="zh">中文</option></select>
+    <button class="iconbtn" id="themeBtn"><svg class="i"><use href="#i-theme"/></svg></button>
+    <button class="btn ghost admin-only hidden" id="importBtn">⇧ <span data-i18n="import"></span></button>
+    <button class="btn ghost admin-only hidden" id="exportBtn">⇩ <span data-i18n="export"></span></button>
+    <button class="btn primary admin-only hidden" id="addBtn">＋ <span data-i18n="add"></span></button>
     <input type="file" id="fileInput" accept=".xlsx,.xls" hidden>
   </div>
 </header>
@@ -48,69 +172,46 @@
   </div>
 </main>
 <main class="shell hidden" id="appShell">
-  <div class="notice admin-only hidden" id="regionNotice"></div>
-  <div class="tabs admin-only hidden">
-    <button class="tab active" id="overviewTab" data-i18n="overview">Overview</button>
-    <button class="tab" id="employeesTab" data-i18n="employees">Employee Register</button>
-    <button class="tab" id="updatesTab" data-i18n="updates">Team updates</button>
-    <button class="tab" id="accountsTab" data-i18n="accounts">Accounts</button>
-  </div>
-  <section id="mineView" class="hidden">
-    <div class="panel">
-      <div class="panel-head"><h2 id="mineName"></h2><button class="btn primary small" id="mineEdit" data-i18n="updateMine">Update my details</button></div>
-      <div class="panel-body"><div class="alert-list" id="mineDocs"></div></div>
-    </div>
-  </section>
-  <section id="updatesView" class="hidden">
-    <div class="panel">
-      <div class="panel-head"><h2 data-i18n="updates">Team updates</h2></div>
-      <div class="panel-body"><div class="alert-list" id="changeList"></div></div>
-    </div>
-  </section>
-  <section id="accountsView" class="hidden">
-    <div class="panel">
-      <div class="panel-head"><h2 data-i18n="accounts">Accounts</h2><button class="btn primary small" id="createAllBtn"></button></div>
-      <div class="tablewrap"><table style="min-width:560px"><thead><tr><th data-i18n="name">Name</th><th data-i18n="login">Login</th><th data-i18n="status">Status</th><th data-i18n="actions">Actions</th></tr></thead><tbody id="accountRows"></tbody></table></div>
-    </div>
-  </section>
-  <section id="overviewView">
+  <section id="overviewView" class="hidden">
     <div class="kpis" id="kpis"></div>
-    <div class="grid2">
-      <div class="panel">
-        <div class="panel-head"><h2 data-i18n="documentWatch">Document expiry watch</h2><button class="btn ghost small" id="viewAllBtn" data-i18n="showAll">Show all</button></div>
-        <div class="panel-body"><div class="alert-list" id="alertList"></div></div>
-      </div>
-      <div class="panel">
-        <div class="panel-head"><h2 data-i18n="employeeList">Employee records</h2></div>
-        <div class="panel-body" id="breakdown"></div>
-      </div>
+    <div class="grid">
+      <div class="panel"><div class="panel-head"><h2 data-i18n="bySponsor"></h2><div class="legend" id="statusLegend"></div></div><div class="panel-body" id="sponsorChart"></div></div>
+      <div class="panel"><div class="panel-head"><h2 data-i18n="overallDocs"></h2></div><div class="panel-body" id="donutChart"></div></div>
     </div>
-    <div class="footer-note" id="localNotice"></div>
+    <div class="grid">
+      <div class="panel"><div class="panel-head"><h2 data-i18n="byMonth"></h2></div><div class="panel-body" id="monthChart"></div></div>
+      <div class="panel"><div class="panel-head"><h2 data-i18n="byType"></h2><small class="muted" data-i18n="needAction"></small></div><div class="panel-body" id="typeChart"></div></div>
+    </div>
+    <div class="panel"><div class="panel-head"><h2 data-i18n="documentWatch"></h2><button class="btn ghost small" id="viewAllBtn" data-i18n="showAll"></button></div><div class="panel-body"><div class="list" id="alertList"></div></div></div>
   </section>
   <section id="employeesView" class="hidden">
     <div class="toolbar">
-      <input class="search" id="searchInput" data-i18n-placeholder="search" placeholder="Search name, Iqama or phone…">
-      <select id="sponsorFilter"><option value="">All sponsors</option></select>
-      <select id="nationalityFilter"><option value="">All nationalities</option></select>
-      <select id="seFilter"><option value="">All statuses</option></select>
-      <select id="expiryFilter"><option value="">All expiry states</option></select>
-      <button class="btn ghost" id="clearFilters" data-i18n="clear">Clear filters</button>
+      <input class="search" id="searchInput" data-i18n-placeholder="search">
+      <select id="sponsorFilter"></select><select id="nationalityFilter"></select><select id="seFilter"></select><select id="expiryFilter"></select>
+      <button class="btn ghost" id="clearFilters" data-i18n="clear"></button>
     </div>
     <div class="panel">
-      <div class="panel-head"><h2 data-i18n="employeeList">Employee records</h2><span id="recordCount" class="muted" style="font-size:11px"></span></div>
-      <div class="tablewrap">
-        <table>
-          <thead><tr>
-            <th data-i18n="name">Name</th><th data-i18n="iqama">Iqama No.</th><th data-i18n="sponsor">Sponsor</th><th data-i18n="nationality">Nationality</th>
-            <th data-i18n="iqamaExp">Iqama expiry</th><th data-i18n="muqeemExp">Muqeem expiry</th><th data-i18n="ajeerExp">Ajeer expiry</th><th data-i18n="seExp">SE ID expiry</th><th data-i18n="qiwaExp">Qiwa contract end</th><th data-i18n="insuranceExp">Medical insurance</th><th data-i18n="status">Overall status</th><th data-i18n="actions">Actions</th>
-          </tr></thead><tbody id="staffRows"></tbody>
-        </table>
-      </div>
-      <div id="emptyState" class="empty hidden" data-i18n="noRecords">No matching employees</div>
+      <div class="panel-head"><h2 data-i18n="employeeList"></h2><span id="recordCount" class="muted"></span></div>
+      <div class="tablewrap"><table><thead><tr>
+        <th class="sticky-s" data-i18n="name"></th><th class="c-hide" data-i18n="iqama"></th><th class="c-hide" data-i18n="sponsor"></th><th data-i18n="status"></th>
+        <th class="c-doc" data-i18n="iqamaExp"></th><th class="c-doc" data-i18n="muqeemExp"></th><th class="c-doc" data-i18n="ajeerExp"></th><th class="c-doc" data-i18n="seExp"></th><th class="c-doc" data-i18n="qiwaExp"></th><th class="c-doc" data-i18n="insuranceExp"></th>
+        <th class="sticky-e" data-i18n="actions"></th></tr></thead><tbody id="staffRows"></tbody></table></div>
+      <div id="emptyState" class="empty hidden" data-i18n="noRecords"></div>
     </div>
-    <div class="footer-note" id="localNotice2"></div>
+    <div class="footer-note" data-i18n="localNote"></div>
   </section>
+  <section id="documentsView" class="hidden">
+    <div class="toolbar"><select id="docState"></select><select id="docType"></select></div>
+    <div class="panel"><div class="panel-head"><h2 data-i18n="docsNav"></h2><span id="docCount" class="muted"></span></div><div class="panel-body"><div class="list" id="docList"></div></div></div>
+  </section>
+  <section id="employeeView" class="hidden"></section>
+  <section id="mineView" class="hidden"></section>
+  <section id="updatesView" class="hidden"><div class="panel"><div class="panel-head"><h2 data-i18n="updates"></h2></div><div class="panel-body"><div class="list" id="changeList"></div></div></div></section>
+  <section id="accountsView" class="hidden"><div class="panel"><div class="panel-head"><h2 data-i18n="accounts"></h2><button class="btn primary small" id="createAllBtn"></button></div>
+    <div class="tablewrap"><table><thead><tr><th data-i18n="name"></th><th class="c-hide" data-i18n="login"></th><th data-i18n="status"></th><th data-i18n="actions"></th></tr></thead><tbody id="accountRows"></tbody></table></div></div></section>
 </main>
+</div>
+<div class="tip hidden" id="tip" role="tooltip"></div>
 <div class="overlay" id="employeeModal">
   <div class="modal">
     <div class="modal-head"><h2 id="modalTitle">Employee details</h2><button class="btn ghost small" id="closeModal">✕</button></div>
@@ -146,7 +247,7 @@
 const SUPABASE_URL = "https://lajlzxufizjelysaddhk.supabase.co";
 const SUPABASE_KEY = "sb_publishable_HGY31jdihY7267QlXlbeVA_AFvahYkr";
 const HEADERS = ["No","Name","Iqama No.","Sponsor","Nationality","Previous Iqama Expiry Date","Iqama Expiry Date","Iqama Validity (Months) ","Iqama Remaning days","Muqeem Expiry Date","Muqeem Remaning days","Ajeer  Expiry Date","Ajeer Remaning days","Previous SE ID Expiry Date","SE ID Expiry Date","SE ID Validity (Months) ","SE ID Status","SE ID Remaning days","Qiwa Contract Start Date","Qiwa Contract End Date","Contract Duration","Qiwa Remaning days","Medical Insurance Status","Medical Insurance Remaning days","Blood Type","Work Permit S/R ","Safety Nebosh Certificated  ","Phone Number","Notes"];
-const T = {"en":{"appTitle":"MDC Staff Tracker","subtitle":"Employee records & document expiry control","overview":"Overview","employees":"Employee Register","search":"Search name, Iqama or phone…","sponsor":"Sponsor","nationality":"Nationality","seStatus":"SE ID Status","expiryFilter":"Document expiry","all":"All","expired":"Expired","due30":"Due in 30 days","active":"More than 30 days","noDate":"No date","totalStaff":"Total staff","expats":"Expatriates","saudis":"Saudi staff","expiredDocs":"Expired documents","dueSoon":"Due within 30 days","documentWatch":"Document expiry watch","employeeList":"Employee records","add":"Add employee","edit":"Edit","delete":"Delete","save":"Save changes","cancel":"Cancel","import":"Import Excel","export":"Export Excel","noRecords":"No matching employees","selectAll":"All sponsors","allNationalities":"All nationalities","allStatuses":"All statuses","allExpiry":"All expiry states","name":"Name","iqama":"Iqama No.","iqamaExp":"Iqama expiry","muqeemExp":"Muqeem expiry","ajeerExp":"Ajeer expiry","seExp":"SE ID expiry","qiwaExp":"Qiwa contract end","insuranceExp":"Medical insurance","status":"Overall status","actions":"Actions","days":"days","expiredLabel":"Expired","dueLabel":"Due soon","okLabel":"Valid","noDateLabel":"No date","employeeDetails":"Employee details","personal":"Personal information","documents":"Documents & contracts","other":"Other information","confirmDelete":"Delete this employee record?","importConfirm":"Importing will replace the current employee list. Continue?","importDone":"Excel file imported successfully.","exportDone":"Excel export created.","regionNote":"This workbook has no Region column. Filters are based on Sponsor, Nationality and SE ID Status.","localNote":"Data is stored in the team database and updates live on every device.","showAll":"Show all","view":"View / Edit","date":"Expiry date","noExpiry":"No expiry date available","fileError":"Could not read this workbook. Please select the original MDC Staff Tracker Excel file.","records":"records","clear":"Clear filters","addHint":"Complete employee details below. Number is assigned automatically.","required":"Required field","signIn":"Sign in","loginId":"Iqama number or email","password":"Password","signOut":"Sign out","badLogin":"Wrong login or password.","accountDisabled":"This account is not active. Contact your supervisor.","choosePassword":"Choose a new password","newPassword":"New password","repeatPassword":"Repeat password","passwordShort":"Use at least 8 characters.","passwordMismatch":"The passwords do not match.","passwordSame":"Choose a password different from the temporary one.","live":"Live","reconnecting":"Reconnecting…","offline":"No connection. Check the internet and try again.","notConfigured":"The app is not connected to a database yet.","updates":"Team updates","accounts":"Accounts","noUpdates":"No updates yet","recordAdded":"Record added","recordDeleted":"Record deleted","myRecord":"My record","updateMine":"Update my details","employeeHint":"You can change your phone, blood type, notes and document expiry dates. The supervisor manages the other fields.","notLinked":"No employee record is linked to this account.","createAccount":"Create account","createAll":"Create missing accounts","createAllConfirm":"Create an account for every employee without one? A file with the temporary passwords will download. It cannot be downloaded again.","resetPassword":"Reset password","disable":"Disable","enable":"Enable","noAccount":"No account","disabled":"Disabled","notUsed":"Temporary password","activeAccount":"Active","tempLogin":"Temporary login","tempHint":"Give these to the employee. The password is shown only once and must be changed at first sign-in.","copy":"Copy","copied":"Copied","close":"Close","login":"Login","badDate":"Dates must be YYYY-MM-DD or N/A.","duplicateIqama":"This Iqama number is already used by another employee.","importCounts":"Added: {a} · Changed: {u} · Deleted with their accounts: {r}","saved":"Saved"},"ar":{"appTitle":"متابعة موظفي MDC","subtitle":"سجلات الموظفين ومتابعة انتهاء الوثائق","overview":"نظرة عامة","employees":"سجل الموظفين","search":"ابحث بالاسم أو رقم الإقامة أو الجوال…","sponsor":"الكفيل","nationality":"الجنسية","seStatus":"حالة بطاقة SE","expiryFilter":"حالة انتهاء الوثائق","all":"الكل","expired":"منتهية","due30":"تنتهي خلال 30 يوماً","active":"أكثر من 30 يوماً","noDate":"لا يوجد تاريخ","totalStaff":"إجمالي الموظفين","expats":"الموظفون غير السعوديين","saudis":"الموظفون السعوديون","expiredDocs":"وثائق منتهية","dueSoon":"تستحق خلال 30 يوماً","documentWatch":"متابعة انتهاء الوثائق","employeeList":"بيانات الموظفين","add":"إضافة موظف","edit":"تعديل","delete":"حذف","save":"حفظ التغييرات","cancel":"إلغاء","import":"استيراد Excel","export":"تصدير Excel","noRecords":"لا توجد سجلات مطابقة","selectAll":"كل الكفلاء","allNationalities":"كل الجنسيات","allStatuses":"كل الحالات","allExpiry":"كل حالات الانتهاء","name":"الاسم","iqama":"رقم الإقامة","iqamaExp":"انتهاء الإقامة","muqeemExp":"انتهاء مقيم","ajeerExp":"انتهاء أجير","seExp":"انتهاء بطاقة SE","qiwaExp":"انتهاء عقد قوى","insuranceExp":"التأمين الطبي","status":"الحالة العامة","actions":"الإجراءات","days":"يوم","expiredLabel":"منتهية","dueLabel":"قريبة الانتهاء","okLabel":"سارية","noDateLabel":"لا يوجد تاريخ","employeeDetails":"بيانات الموظف","personal":"المعلومات الشخصية","documents":"الوثائق والعقود","other":"معلومات أخرى","confirmDelete":"هل تريد حذف سجل هذا الموظف؟","importConfirm":"سيؤدي الاستيراد إلى استبدال قائمة الموظفين الحالية. هل تريد المتابعة؟","importDone":"تم استيراد ملف Excel بنجاح.","exportDone":"تم تجهيز ملف Excel للتصدير.","regionNote":"لا يحتوي الملف على عمود للمنطقة. الفلاتر المتاحة حسب الكفيل والجنسية وحالة بطاقة SE.","localNote":"تُحفظ البيانات في قاعدة بيانات الفريق وتتحدث مباشرة على كل الأجهزة.","showAll":"عرض الكل","view":"عرض / تعديل","date":"تاريخ الانتهاء","noExpiry":"لا يوجد تاريخ انتهاء متاح","fileError":"تعذرت قراءة الملف. يرجى اختيار ملف MDC Staff Tracker الأصلي.","records":"سجل","clear":"مسح الفلاتر","addHint":"أدخل بيانات الموظف أدناه. يتم إنشاء الرقم تلقائياً.","required":"حقل مطلوب","signIn":"تسجيل الدخول","loginId":"رقم الإقامة أو البريد الإلكتروني","password":"كلمة المرور","signOut":"تسجيل الخروج","badLogin":"بيانات الدخول غير صحيحة.","accountDisabled":"هذا الحساب غير مفعّل. تواصل مع المشرف.","choosePassword":"اختر كلمة مرور جديدة","newPassword":"كلمة المرور الجديدة","repeatPassword":"تكرار كلمة المرور","passwordShort":"استخدم 8 أحرف على الأقل.","passwordMismatch":"كلمتا المرور غير متطابقتين.","passwordSame":"اختر كلمة مرور مختلفة عن المؤقتة.","live":"متصل مباشرة","reconnecting":"جارٍ إعادة الاتصال…","offline":"لا يوجد اتصال. تحقق من الإنترنت وحاول مرة أخرى.","notConfigured":"التطبيق غير مربوط بقاعدة بيانات بعد.","updates":"تحديثات الفريق","accounts":"الحسابات","noUpdates":"لا توجد تحديثات بعد","recordAdded":"تمت إضافة السجل","recordDeleted":"تم حذف السجل","myRecord":"سجلي","updateMine":"تحديث بياناتي","employeeHint":"يمكنك تعديل الجوال وفصيلة الدم والملاحظات وتواريخ انتهاء الوثائق. بقية الحقول يديرها المشرف.","notLinked":"لا يوجد سجل موظف مرتبط بهذا الحساب.","createAccount":"إنشاء حساب","createAll":"إنشاء الحسابات الناقصة","createAllConfirm":"إنشاء حساب لكل موظف ليس لديه حساب؟ سيتم تنزيل ملف بكلمات المرور المؤقتة، ولا يمكن تنزيله مرة أخرى.","resetPassword":"إعادة تعيين كلمة المرور","disable":"تعطيل","enable":"تفعيل","noAccount":"بدون حساب","disabled":"معطّل","notUsed":"كلمة مرور مؤقتة","activeAccount":"مفعّل","tempLogin":"بيانات الدخول المؤقتة","tempHint":"سلّم هذه البيانات للموظف. تظهر كلمة المرور مرة واحدة فقط، ويجب تغييرها عند أول دخول.","copy":"نسخ","copied":"تم النسخ","close":"إغلاق","login":"اسم الدخول","badDate":"يجب أن تكون التواريخ بصيغة YYYY-MM-DD أو N/A.","duplicateIqama":"رقم الإقامة مستخدم لموظف آخر.","importCounts":"إضافة: {a} · تعديل: {u} · حذف مع حساباتهم: {r}","saved":"تم الحفظ"},"ur":{"appTitle":"MDC اسٹاف ٹریکر","subtitle":"ملازمین کا ریکارڈ اور دستاویزات کی میعاد","overview":"جائزہ","employees":"ملازمین کا رجسٹر","search":"نام، اقامہ یا فون تلاش کریں…","sponsor":"کفیل","nationality":"قومیت","seStatus":"SE ID کی حالت","expiryFilter":"دستاویز کی میعاد","all":"تمام","expired":"میعاد ختم","due30":"30 دن میں ختم","active":"30 دن سے زیادہ","noDate":"تاریخ موجود نہیں","totalStaff":"کل ملازمین","expats":"غیر ملکی ملازمین","saudis":"سعودی ملازمین","expiredDocs":"میعاد ختم دستاویزات","dueSoon":"30 دن میں واجب","documentWatch":"دستاویزات کی میعاد","employeeList":"ملازمین کا ریکارڈ","add":"ملازم شامل کریں","edit":"ترمیم","delete":"حذف","save":"تبدیلیاں محفوظ کریں","cancel":"منسوخ","import":"Excel درآمد کریں","export":"Excel برآمد کریں","noRecords":"کوئی مماثل ریکارڈ نہیں","selectAll":"تمام کفیل","allNationalities":"تمام قومیتیں","allStatuses":"تمام حالتیں","allExpiry":"تمام میعاد کی حالتیں","name":"نام","iqama":"اقامہ نمبر","iqamaExp":"اقامہ کی میعاد","muqeemExp":"مقیم کی میعاد","ajeerExp":"اجیر کی میعاد","seExp":"SE ID کی میعاد","qiwaExp":"قویٰ معاہدے کا اختتام","insuranceExp":"میڈیکل انشورنس","status":"مجموعی حالت","actions":"کارروائیاں","days":"دن","expiredLabel":"میعاد ختم","dueLabel":"جلد ختم","okLabel":"درست","noDateLabel":"تاریخ نہیں","employeeDetails":"ملازم کی تفصیلات","personal":"ذاتی معلومات","documents":"دستاویزات اور معاہدے","other":"دیگر معلومات","confirmDelete":"کیا آپ یہ ملازم ریکارڈ حذف کرنا چاہتے ہیں؟","importConfirm":"درآمد سے موجودہ ملازمین کی فہرست بدل جائے گی۔ جاری رکھیں؟","importDone":"Excel فائل کامیابی سے درآمد ہوگئی۔","exportDone":"Excel فائل تیار ہے۔","regionNote":"اس ورک بک میں Region کالم نہیں ہے۔ فلٹر Sponsor، Nationality اور SE ID Status کے مطابق ہیں۔","localNote":"ڈیٹا ٹیم کے ڈیٹابیس میں محفوظ ہے اور ہر ڈیوائس پر براہ راست اپ ڈیٹ ہوتا ہے۔","showAll":"سب دکھائیں","view":"دیکھیں / ترمیم","date":"میعاد کی تاریخ","noExpiry":"میعاد کی تاریخ موجود نہیں","fileError":"فائل نہیں پڑھی جا سکی۔ اصل MDC Staff Tracker فائل منتخب کریں۔","records":"ریکارڈ","clear":"فلٹر صاف کریں","addHint":"ذیل میں ملازم کی تفصیلات درج کریں۔ نمبر خودکار ہوگا۔","required":"ضروری خانہ","signIn":"سائن ان","loginId":"اقامہ نمبر یا ای میل","password":"پاس ورڈ","signOut":"سائن آؤٹ","badLogin":"لاگ ان یا پاس ورڈ غلط ہے۔","accountDisabled":"یہ اکاؤنٹ فعال نہیں ہے۔ اپنے سپروائزر سے رابطہ کریں۔","choosePassword":"نیا پاس ورڈ منتخب کریں","newPassword":"نیا پاس ورڈ","repeatPassword":"پاس ورڈ دوبارہ لکھیں","passwordShort":"کم از کم 8 حروف استعمال کریں۔","passwordMismatch":"پاس ورڈ ایک جیسے نہیں ہیں۔","passwordSame":"عارضی پاس ورڈ سے مختلف پاس ورڈ منتخب کریں۔","live":"براہ راست","reconnecting":"دوبارہ رابطہ ہو رہا ہے…","offline":"رابطہ نہیں ہے۔ انٹرنیٹ چیک کریں۔","notConfigured":"ایپ ابھی ڈیٹابیس سے منسلک نہیں ہے۔","updates":"ٹیم اپ ڈیٹس","accounts":"اکاؤنٹس","noUpdates":"ابھی کوئی اپ ڈیٹ نہیں","recordAdded":"ریکارڈ شامل کیا گیا","recordDeleted":"ریکارڈ حذف کیا گیا","myRecord":"میرا ریکارڈ","updateMine":"میری تفصیلات اپ ڈیٹ کریں","employeeHint":"آپ فون، بلڈ گروپ، نوٹس اور دستاویزات کی میعاد تبدیل کر سکتے ہیں۔ باقی خانے سپروائزر کے پاس ہیں۔","notLinked":"اس اکاؤنٹ سے کوئی ریکارڈ منسلک نہیں۔","createAccount":"اکاؤنٹ بنائیں","createAll":"باقی اکاؤنٹس بنائیں","createAllConfirm":"ہر اس ملازم کا اکاؤنٹ بنائیں جس کا اکاؤنٹ نہیں؟ عارضی پاس ورڈز کی فائل ڈاؤن لوڈ ہوگی جو دوبارہ نہیں مل سکے گی۔","resetPassword":"پاس ورڈ ری سیٹ","disable":"غیر فعال کریں","enable":"فعال کریں","noAccount":"اکاؤنٹ نہیں","disabled":"غیر فعال","notUsed":"عارضی پاس ورڈ","activeAccount":"فعال","tempLogin":"عارضی لاگ ان","tempHint":"یہ ملازم کو دیں۔ پاس ورڈ صرف ایک بار دکھایا جاتا ہے اور پہلی بار سائن ان پر بدلنا ہوگا۔","copy":"کاپی","copied":"کاپی ہو گیا","close":"بند کریں","login":"لاگ ان","badDate":"تاریخ YYYY-MM-DD یا N/A ہونی چاہیے۔","duplicateIqama":"یہ اقامہ نمبر کسی اور ملازم کا ہے۔","importCounts":"شامل: {a} · تبدیل: {u} · اکاؤنٹ سمیت حذف: {r}","saved":"محفوظ ہو گیا"},"zh":{"appTitle":"MDC 员工跟踪系统","subtitle":"员工档案与证件到期管理","overview":"总览","employees":"员工名册","search":"按姓名、居留证号或电话搜索…","sponsor":"担保方","nationality":"国籍","seStatus":"SE ID 状态","expiryFilter":"证件到期状态","all":"全部","expired":"已过期","due30":"30天内到期","active":"超过30天","noDate":"无日期","totalStaff":"员工总数","expats":"外籍员工","saudis":"沙特员工","expiredDocs":"已过期证件","dueSoon":"30天内到期","documentWatch":"证件到期提醒","employeeList":"员工记录","add":"添加员工","edit":"编辑","delete":"删除","save":"保存更改","cancel":"取消","import":"导入 Excel","export":"导出 Excel","noRecords":"没有匹配的员工","selectAll":"所有担保方","allNationalities":"所有国籍","allStatuses":"所有状态","allExpiry":"所有到期状态","name":"姓名","iqama":"居留证号","iqamaExp":"居留证到期","muqeemExp":"Muqeem 到期","ajeerExp":"Ajeer 到期","seExp":"SE ID 到期","qiwaExp":"Qiwa 合同到期","insuranceExp":"医疗保险","status":"总体状态","actions":"操作","days":"天","expiredLabel":"已过期","dueLabel":"即将到期","okLabel":"有效","noDateLabel":"无日期","employeeDetails":"员工详情","personal":"个人信息","documents":"证件与合同","other":"其他信息","confirmDelete":"确定删除此员工记录吗？","importConfirm":"导入将替换当前员工列表。是否继续？","importDone":"Excel 文件导入成功。","exportDone":"Excel 文件已生成。","regionNote":"此工作簿没有 Region（区域）列。筛选条件为 Sponsor、Nationality 和 SE ID Status。","localNote":"数据保存在团队数据库中，并在所有设备上实时更新。","showAll":"显示全部","view":"查看 / 编辑","date":"到期日期","noExpiry":"没有可用的到期日期","fileError":"无法读取此工作簿。请选择原始 MDC Staff Tracker Excel 文件。","records":"条记录","clear":"清除筛选","addHint":"请填写以下员工资料。编号将自动分配。","required":"必填项","signIn":"登录","loginId":"居留证号或邮箱","password":"密码","signOut":"退出","badLogin":"账号或密码错误。","accountDisabled":"此账号未启用，请联系主管。","choosePassword":"设置新密码","newPassword":"新密码","repeatPassword":"重复密码","passwordShort":"至少 8 个字符。","passwordMismatch":"两次密码不一致。","passwordSame":"请使用与临时密码不同的密码。","live":"实时","reconnecting":"重新连接中…","offline":"无法连接，请检查网络后重试。","notConfigured":"应用尚未连接数据库。","updates":"团队更新","accounts":"账号","noUpdates":"暂无更新","recordAdded":"已添加记录","recordDeleted":"已删除记录","myRecord":"我的记录","updateMine":"更新我的资料","employeeHint":"您可以修改电话、血型、备注和证件到期日，其他字段由主管管理。","notLinked":"此账号未关联员工记录。","createAccount":"创建账号","createAll":"创建缺少的账号","createAllConfirm":"为所有没有账号的员工创建账号？临时密码文件将自动下载，且无法再次下载。","resetPassword":"重置密码","disable":"停用","enable":"启用","noAccount":"无账号","disabled":"已停用","notUsed":"临时密码","activeAccount":"已启用","tempLogin":"临时登录信息","tempHint":"请交给员工。密码仅显示一次，首次登录时必须修改。","copy":"复制","copied":"已复制","close":"关闭","login":"登录名","badDate":"日期格式必须为 YYYY-MM-DD 或 N/A。","duplicateIqama":"该居留证号已被其他员工使用。","importCounts":"新增：{a} · 修改：{u} · 连同账号删除：{r}","saved":"已保存"}};
+const T = {"en":{"appTitle":"MDC Staff Tracker","subtitle":"Employee records & document expiry control","employees":"Employee Register","search":"Search name, Iqama or phone…","sponsor":"Sponsor","nationality":"Nationality","seStatus":"SE ID Status","expiryFilter":"Document expiry","all":"All","expired":"Expired","due30":"Due in 30 days","active":"More than 30 days","noDate":"No date","totalStaff":"Total staff","expats":"expatriates","saudis":"Saudi","expiredDocs":"Expired documents","dueSoon":"Due within 30 days","documentWatch":"Document expiry watch","employeeList":"Employee records","add":"Add employee","edit":"Edit","delete":"Delete","save":"Save changes","cancel":"Cancel","import":"Import Excel","export":"Export Excel","noRecords":"No matching employees","selectAll":"All sponsors","allNationalities":"All nationalities","allStatuses":"All statuses","allExpiry":"All expiry states","name":"Name","iqama":"Iqama No.","iqamaExp":"Iqama expiry","muqeemExp":"Muqeem expiry","ajeerExp":"Ajeer expiry","seExp":"SE ID expiry","qiwaExp":"Qiwa contract end","insuranceExp":"Medical insurance","status":"Overall status","actions":"Actions","days":"days","expiredLabel":"Expired","dueLabel":"Due soon","okLabel":"Valid","noDateLabel":"No date","employeeDetails":"Employee details","personal":"Personal information","documents":"Documents & contracts","other":"Other information","confirmDelete":"Delete this employee record?","importConfirm":"Importing will replace the current employee list. Continue?","importDone":"Excel file imported successfully.","exportDone":"Excel export created.","localNote":"Data is stored in the team database and updates live on every device.","showAll":"Show all","date":"Expiry date","noExpiry":"No expiry date available","fileError":"Could not read this workbook. Please select the original MDC Staff Tracker Excel file.","records":"records","clear":"Clear filters","addHint":"Complete employee details below. Number is assigned automatically.","required":"Required field","signIn":"Sign in","loginId":"Iqama number or email","password":"Password","signOut":"Sign out","badLogin":"Wrong login or password.","accountDisabled":"This account is not active. Contact your supervisor.","choosePassword":"Choose a new password","newPassword":"New password","repeatPassword":"Repeat password","passwordShort":"Use at least 8 characters.","passwordMismatch":"The passwords do not match.","passwordSame":"Choose a password different from the temporary one.","live":"Live","reconnecting":"Reconnecting…","offline":"No connection. Check the internet and try again.","notConfigured":"The app is not connected to a database yet.","updates":"Team updates","accounts":"Accounts","noUpdates":"No updates yet","recordAdded":"Record added","recordDeleted":"Record deleted","myRecord":"My record","updateMine":"Update my details","employeeHint":"You can change your phone, blood type, notes and document expiry dates. The supervisor manages the other fields.","notLinked":"No employee record is linked to this account.","createAccount":"Create account","createAll":"Create missing accounts","createAllConfirm":"Create an account for every employee without one? A file with the temporary passwords will download. It cannot be downloaded again.","resetPassword":"Reset password","disable":"Disable","enable":"Enable","noAccount":"No account","disabled":"Disabled","notUsed":"Temporary password","activeAccount":"Active","tempLogin":"Temporary login","tempHint":"Give these to the employee. The password is shown only once and must be changed at first sign-in.","copy":"Copy","copied":"Copied","close":"Close","login":"Login","badDate":"Dates must be YYYY-MM-DD or N/A.","duplicateIqama":"This Iqama number is already used by another employee.","importCounts":"Added: {a} · Changed: {u} · Deleted with their accounts: {r}","saved":"Saved","navWork":"Work","navAdmin":"Administration","dashboard":"Dashboard","docsNav":"Documents","dashSub":"Quick view of staff and document expiry","employeesSub":"Select an employee to see all their details","docsSub":"Every document, nearest expiry first","updatesSub":"Who changed what, and when","accountsSub":"Employee logins","validDocs":"Valid documents","docUnit":"documents","affected":"Employees affected","others":"Others","bySponsor":"Documents by sponsor","overallDocs":"All documents","byMonth":"Documents expiring, next 12 months","byType":"By document type","needAction":"Expired or due in 30 days","allTypes":"All document types","open":"Open","history":"Change history","roleAdmin":"Supervisor","roleEmployee":"Employee","menu":"Menu","theme":"Light or dark"},"ar":{"appTitle":"متابعة موظفي MDC","subtitle":"سجلات الموظفين ومتابعة انتهاء الوثائق","employees":"سجل الموظفين","search":"ابحث بالاسم أو رقم الإقامة أو الجوال…","sponsor":"الكفيل","nationality":"الجنسية","seStatus":"حالة بطاقة SE","expiryFilter":"حالة انتهاء الوثائق","all":"الكل","expired":"منتهية","due30":"تنتهي خلال 30 يوماً","active":"أكثر من 30 يوماً","noDate":"لا يوجد تاريخ","totalStaff":"إجمالي الموظفين","expats":"غير سعوديين","saudis":"سعوديون","expiredDocs":"وثائق منتهية","dueSoon":"تستحق خلال 30 يوماً","documentWatch":"متابعة انتهاء الوثائق","employeeList":"بيانات الموظفين","add":"إضافة موظف","edit":"تعديل","delete":"حذف","save":"حفظ التغييرات","cancel":"إلغاء","import":"استيراد Excel","export":"تصدير Excel","noRecords":"لا توجد سجلات مطابقة","selectAll":"كل الكفلاء","allNationalities":"كل الجنسيات","allStatuses":"كل الحالات","allExpiry":"كل حالات الانتهاء","name":"الاسم","iqama":"رقم الإقامة","iqamaExp":"انتهاء الإقامة","muqeemExp":"انتهاء مقيم","ajeerExp":"انتهاء أجير","seExp":"انتهاء بطاقة SE","qiwaExp":"انتهاء عقد قوى","insuranceExp":"التأمين الطبي","status":"الحالة العامة","actions":"الإجراءات","days":"يوم","expiredLabel":"منتهية","dueLabel":"قريبة الانتهاء","okLabel":"سارية","noDateLabel":"لا يوجد تاريخ","employeeDetails":"بيانات الموظف","personal":"المعلومات الشخصية","documents":"الوثائق والعقود","other":"معلومات أخرى","confirmDelete":"هل تريد حذف سجل هذا الموظف؟","importConfirm":"سيؤدي الاستيراد إلى استبدال قائمة الموظفين الحالية. هل تريد المتابعة؟","importDone":"تم استيراد ملف Excel بنجاح.","exportDone":"تم تجهيز ملف Excel للتصدير.","localNote":"تُحفظ البيانات في قاعدة بيانات الفريق وتتحدث مباشرة على كل الأجهزة.","showAll":"عرض الكل","date":"تاريخ الانتهاء","noExpiry":"لا يوجد تاريخ انتهاء متاح","fileError":"تعذرت قراءة الملف. يرجى اختيار ملف MDC Staff Tracker الأصلي.","records":"سجل","clear":"مسح الفلاتر","addHint":"أدخل بيانات الموظف أدناه. يتم إنشاء الرقم تلقائياً.","required":"حقل مطلوب","signIn":"تسجيل الدخول","loginId":"رقم الإقامة أو البريد الإلكتروني","password":"كلمة المرور","signOut":"تسجيل الخروج","badLogin":"بيانات الدخول غير صحيحة.","accountDisabled":"هذا الحساب غير مفعّل. تواصل مع المشرف.","choosePassword":"اختر كلمة مرور جديدة","newPassword":"كلمة المرور الجديدة","repeatPassword":"تكرار كلمة المرور","passwordShort":"استخدم 8 أحرف على الأقل.","passwordMismatch":"كلمتا المرور غير متطابقتين.","passwordSame":"اختر كلمة مرور مختلفة عن المؤقتة.","live":"متصل مباشرة","reconnecting":"جارٍ إعادة الاتصال…","offline":"لا يوجد اتصال. تحقق من الإنترنت وحاول مرة أخرى.","notConfigured":"التطبيق غير مربوط بقاعدة بيانات بعد.","updates":"تحديثات الفريق","accounts":"الحسابات","noUpdates":"لا توجد تحديثات بعد","recordAdded":"تمت إضافة السجل","recordDeleted":"تم حذف السجل","myRecord":"سجلي","updateMine":"تحديث بياناتي","employeeHint":"يمكنك تعديل الجوال وفصيلة الدم والملاحظات وتواريخ انتهاء الوثائق. بقية الحقول يديرها المشرف.","notLinked":"لا يوجد سجل موظف مرتبط بهذا الحساب.","createAccount":"إنشاء حساب","createAll":"إنشاء الحسابات الناقصة","createAllConfirm":"إنشاء حساب لكل موظف ليس لديه حساب؟ سيتم تنزيل ملف بكلمات المرور المؤقتة، ولا يمكن تنزيله مرة أخرى.","resetPassword":"إعادة تعيين كلمة المرور","disable":"تعطيل","enable":"تفعيل","noAccount":"بدون حساب","disabled":"معطّل","notUsed":"كلمة مرور مؤقتة","activeAccount":"مفعّل","tempLogin":"بيانات الدخول المؤقتة","tempHint":"سلّم هذه البيانات للموظف. تظهر كلمة المرور مرة واحدة فقط، ويجب تغييرها عند أول دخول.","copy":"نسخ","copied":"تم النسخ","close":"إغلاق","login":"اسم الدخول","badDate":"يجب أن تكون التواريخ بصيغة YYYY-MM-DD أو N/A.","duplicateIqama":"رقم الإقامة مستخدم لموظف آخر.","importCounts":"إضافة: {a} · تعديل: {u} · حذف مع حساباتهم: {r}","saved":"تم الحفظ","navWork":"العمل","navAdmin":"الإدارة","dashboard":"لوحة التحكم","docsNav":"الوثائق","dashSub":"نظرة سريعة على الموظفين وانتهاء الوثائق","employeesSub":"اختر أي موظف لعرض بياناته كاملة","docsSub":"كل الوثائق مرتبة حسب الأقرب انتهاءً","updatesSub":"من غيّر ماذا ومتى","accountsSub":"حسابات دخول الموظفين","validDocs":"وثائق سارية","docUnit":"وثيقة","affected":"موظفون متأثرون","others":"آخرون","bySponsor":"حالة الوثائق حسب الكفيل","overallDocs":"حالة الوثائق الكلية","byMonth":"الوثائق التي تنتهي خلال 12 شهراً","byType":"حسب نوع الوثيقة","needAction":"منتهية أو تنتهي خلال 30 يوماً","allTypes":"كل أنواع الوثائق","open":"فتح","history":"سجل التعديلات","roleAdmin":"مشرف النظام","roleEmployee":"موظف","menu":"القائمة","theme":"فاتح أو داكن"},"ur":{"appTitle":"MDC اسٹاف ٹریکر","subtitle":"ملازمین کا ریکارڈ اور دستاویزات کی میعاد","employees":"ملازمین کا رجسٹر","search":"نام، اقامہ یا فون تلاش کریں…","sponsor":"کفیل","nationality":"قومیت","seStatus":"SE ID کی حالت","expiryFilter":"دستاویز کی میعاد","all":"تمام","expired":"میعاد ختم","due30":"30 دن میں ختم","active":"30 دن سے زیادہ","noDate":"تاریخ موجود نہیں","totalStaff":"کل ملازمین","expats":"غیر سعودی","saudis":"سعودی","expiredDocs":"میعاد ختم دستاویزات","dueSoon":"30 دن میں واجب","documentWatch":"دستاویزات کی میعاد","employeeList":"ملازمین کا ریکارڈ","add":"ملازم شامل کریں","edit":"ترمیم","delete":"حذف","save":"تبدیلیاں محفوظ کریں","cancel":"منسوخ","import":"Excel درآمد کریں","export":"Excel برآمد کریں","noRecords":"کوئی مماثل ریکارڈ نہیں","selectAll":"تمام کفیل","allNationalities":"تمام قومیتیں","allStatuses":"تمام حالتیں","allExpiry":"تمام میعاد کی حالتیں","name":"نام","iqama":"اقامہ نمبر","iqamaExp":"اقامہ کی میعاد","muqeemExp":"مقیم کی میعاد","ajeerExp":"اجیر کی میعاد","seExp":"SE ID کی میعاد","qiwaExp":"قویٰ معاہدے کا اختتام","insuranceExp":"میڈیکل انشورنس","status":"مجموعی حالت","actions":"کارروائیاں","days":"دن","expiredLabel":"میعاد ختم","dueLabel":"جلد ختم","okLabel":"درست","noDateLabel":"تاریخ نہیں","employeeDetails":"ملازم کی تفصیلات","personal":"ذاتی معلومات","documents":"دستاویزات اور معاہدے","other":"دیگر معلومات","confirmDelete":"کیا آپ یہ ملازم ریکارڈ حذف کرنا چاہتے ہیں؟","importConfirm":"درآمد سے موجودہ ملازمین کی فہرست بدل جائے گی۔ جاری رکھیں؟","importDone":"Excel فائل کامیابی سے درآمد ہوگئی۔","exportDone":"Excel فائل تیار ہے۔","localNote":"ڈیٹا ٹیم کے ڈیٹابیس میں محفوظ ہے اور ہر ڈیوائس پر براہ راست اپ ڈیٹ ہوتا ہے۔","showAll":"سب دکھائیں","date":"میعاد کی تاریخ","noExpiry":"میعاد کی تاریخ موجود نہیں","fileError":"فائل نہیں پڑھی جا سکی۔ اصل MDC Staff Tracker فائل منتخب کریں۔","records":"ریکارڈ","clear":"فلٹر صاف کریں","addHint":"ذیل میں ملازم کی تفصیلات درج کریں۔ نمبر خودکار ہوگا۔","required":"ضروری خانہ","signIn":"سائن ان","loginId":"اقامہ نمبر یا ای میل","password":"پاس ورڈ","signOut":"سائن آؤٹ","badLogin":"لاگ ان یا پاس ورڈ غلط ہے۔","accountDisabled":"یہ اکاؤنٹ فعال نہیں ہے۔ اپنے سپروائزر سے رابطہ کریں۔","choosePassword":"نیا پاس ورڈ منتخب کریں","newPassword":"نیا پاس ورڈ","repeatPassword":"پاس ورڈ دوبارہ لکھیں","passwordShort":"کم از کم 8 حروف استعمال کریں۔","passwordMismatch":"پاس ورڈ ایک جیسے نہیں ہیں۔","passwordSame":"عارضی پاس ورڈ سے مختلف پاس ورڈ منتخب کریں۔","live":"براہ راست","reconnecting":"دوبارہ رابطہ ہو رہا ہے…","offline":"رابطہ نہیں ہے۔ انٹرنیٹ چیک کریں۔","notConfigured":"ایپ ابھی ڈیٹابیس سے منسلک نہیں ہے۔","updates":"ٹیم اپ ڈیٹس","accounts":"اکاؤنٹس","noUpdates":"ابھی کوئی اپ ڈیٹ نہیں","recordAdded":"ریکارڈ شامل کیا گیا","recordDeleted":"ریکارڈ حذف کیا گیا","myRecord":"میرا ریکارڈ","updateMine":"میری تفصیلات اپ ڈیٹ کریں","employeeHint":"آپ فون، بلڈ گروپ، نوٹس اور دستاویزات کی میعاد تبدیل کر سکتے ہیں۔ باقی خانے سپروائزر کے پاس ہیں۔","notLinked":"اس اکاؤنٹ سے کوئی ریکارڈ منسلک نہیں۔","createAccount":"اکاؤنٹ بنائیں","createAll":"باقی اکاؤنٹس بنائیں","createAllConfirm":"ہر اس ملازم کا اکاؤنٹ بنائیں جس کا اکاؤنٹ نہیں؟ عارضی پاس ورڈز کی فائل ڈاؤن لوڈ ہوگی جو دوبارہ نہیں مل سکے گی۔","resetPassword":"پاس ورڈ ری سیٹ","disable":"غیر فعال کریں","enable":"فعال کریں","noAccount":"اکاؤنٹ نہیں","disabled":"غیر فعال","notUsed":"عارضی پاس ورڈ","activeAccount":"فعال","tempLogin":"عارضی لاگ ان","tempHint":"یہ ملازم کو دیں۔ پاس ورڈ صرف ایک بار دکھایا جاتا ہے اور پہلی بار سائن ان پر بدلنا ہوگا۔","copy":"کاپی","copied":"کاپی ہو گیا","close":"بند کریں","login":"لاگ ان","badDate":"تاریخ YYYY-MM-DD یا N/A ہونی چاہیے۔","duplicateIqama":"یہ اقامہ نمبر کسی اور ملازم کا ہے۔","importCounts":"شامل: {a} · تبدیل: {u} · اکاؤنٹ سمیت حذف: {r}","saved":"محفوظ ہو گیا","navWork":"کام","navAdmin":"انتظام","dashboard":"ڈیش بورڈ","docsNav":"دستاویزات","dashSub":"ملازمین اور دستاویزات کا فوری جائزہ","employeesSub":"مکمل تفصیل کے لیے ملازم منتخب کریں","docsSub":"تمام دستاویزات، قریب ترین میعاد پہلے","updatesSub":"کس نے کیا اور کب تبدیل کیا","accountsSub":"ملازمین کے لاگ ان","validDocs":"درست دستاویزات","docUnit":"دستاویزات","affected":"متاثرہ ملازمین","others":"دیگر","bySponsor":"کفیل کے لحاظ سے دستاویزات","overallDocs":"تمام دستاویزات","byMonth":"اگلے 12 ماہ میں ختم ہونے والی دستاویزات","byType":"دستاویز کی قسم کے لحاظ سے","needAction":"ختم شدہ یا 30 دن میں ختم","allTypes":"تمام اقسام","open":"کھولیں","history":"تبدیلیوں کی تاریخ","roleAdmin":"سپروائزر","roleEmployee":"ملازم","menu":"مینو","theme":"روشن یا گہرا"},"zh":{"appTitle":"MDC 员工跟踪系统","subtitle":"员工档案与证件到期管理","employees":"员工名册","search":"按姓名、居留证号或电话搜索…","sponsor":"担保方","nationality":"国籍","seStatus":"SE ID 状态","expiryFilter":"证件到期状态","all":"全部","expired":"已过期","due30":"30天内到期","active":"超过30天","noDate":"无日期","totalStaff":"员工总数","expats":"非沙特籍","saudis":"沙特籍","expiredDocs":"已过期证件","dueSoon":"30天内到期","documentWatch":"证件到期提醒","employeeList":"员工记录","add":"添加员工","edit":"编辑","delete":"删除","save":"保存更改","cancel":"取消","import":"导入 Excel","export":"导出 Excel","noRecords":"没有匹配的员工","selectAll":"所有担保方","allNationalities":"所有国籍","allStatuses":"所有状态","allExpiry":"所有到期状态","name":"姓名","iqama":"居留证号","iqamaExp":"居留证到期","muqeemExp":"Muqeem 到期","ajeerExp":"Ajeer 到期","seExp":"SE ID 到期","qiwaExp":"Qiwa 合同到期","insuranceExp":"医疗保险","status":"总体状态","actions":"操作","days":"天","expiredLabel":"已过期","dueLabel":"即将到期","okLabel":"有效","noDateLabel":"无日期","employeeDetails":"员工详情","personal":"个人信息","documents":"证件与合同","other":"其他信息","confirmDelete":"确定删除此员工记录吗？","importConfirm":"导入将替换当前员工列表。是否继续？","importDone":"Excel 文件导入成功。","exportDone":"Excel 文件已生成。","localNote":"数据保存在团队数据库中，并在所有设备上实时更新。","showAll":"显示全部","date":"到期日期","noExpiry":"没有可用的到期日期","fileError":"无法读取此工作簿。请选择原始 MDC Staff Tracker Excel 文件。","records":"条记录","clear":"清除筛选","addHint":"请填写以下员工资料。编号将自动分配。","required":"必填项","signIn":"登录","loginId":"居留证号或邮箱","password":"密码","signOut":"退出","badLogin":"账号或密码错误。","accountDisabled":"此账号未启用，请联系主管。","choosePassword":"设置新密码","newPassword":"新密码","repeatPassword":"重复密码","passwordShort":"至少 8 个字符。","passwordMismatch":"两次密码不一致。","passwordSame":"请使用与临时密码不同的密码。","live":"实时","reconnecting":"重新连接中…","offline":"无法连接，请检查网络后重试。","notConfigured":"应用尚未连接数据库。","updates":"团队更新","accounts":"账号","noUpdates":"暂无更新","recordAdded":"已添加记录","recordDeleted":"已删除记录","myRecord":"我的记录","updateMine":"更新我的资料","employeeHint":"您可以修改电话、血型、备注和证件到期日，其他字段由主管管理。","notLinked":"此账号未关联员工记录。","createAccount":"创建账号","createAll":"创建缺少的账号","createAllConfirm":"为所有没有账号的员工创建账号？临时密码文件将自动下载，且无法再次下载。","resetPassword":"重置密码","disable":"停用","enable":"启用","noAccount":"无账号","disabled":"已停用","notUsed":"临时密码","activeAccount":"已启用","tempLogin":"临时登录信息","tempHint":"请交给员工。密码仅显示一次，首次登录时必须修改。","copy":"复制","copied":"已复制","close":"关闭","login":"登录名","badDate":"日期格式必须为 YYYY-MM-DD 或 N/A。","duplicateIqama":"该居留证号已被其他员工使用。","importCounts":"新增：{a} · 修改：{u} · 连同账号删除：{r}","saved":"已保存","navWork":"工作","navAdmin":"管理","dashboard":"仪表板","docsNav":"证件","dashSub":"员工与证件到期概览","employeesSub":"选择员工查看全部资料","docsSub":"所有证件，按到期先后排列","updatesSub":"谁在何时修改了什么","accountsSub":"员工登录账号","validDocs":"有效证件","docUnit":"份证件","affected":"涉及员工","others":"其他","bySponsor":"按担保方的证件状态","overallDocs":"证件总体状态","byMonth":"未来 12 个月到期证件","byType":"按证件类型","needAction":"已过期或 30 天内到期","allTypes":"所有类型","open":"打开","history":"修改记录","roleAdmin":"主管","roleEmployee":"员工","menu":"菜单","theme":"浅色或深色"}};
 const LABELS = {"Name":{"en":"Name","ar":"الاسم","ur":"نام","zh":"姓名"},"Iqama No.":{"en":"Iqama No.","ar":"رقم الإقامة","ur":"اقامہ نمبر","zh":"居留证号"},"Sponsor":{"en":"Sponsor","ar":"الكفيل","ur":"کفیل","zh":"担保方"},"Nationality":{"en":"Nationality","ar":"الجنسية","ur":"قومیت","zh":"国籍"},"Previous Iqama Expiry Date":{"en":"Previous Iqama Expiry Date","ar":"تاريخ انتهاء الإقامة السابق","ur":"سابقہ اقامہ میعاد","zh":"上次居留证到期日"},"Iqama Expiry Date":{"en":"Iqama Expiry Date","ar":"تاريخ انتهاء الإقامة","ur":"اقامہ کی میعاد","zh":"居留证到期日"},"Iqama Validity (Months) ":{"en":"Iqama Validity (Months)","ar":"صلاحية الإقامة (بالأشهر)","ur":"اقامہ کی مدت (ماہ)","zh":"居留证有效期（月）"},"Muqeem Expiry Date":{"en":"Muqeem Expiry Date","ar":"تاريخ انتهاء مقيم","ur":"مقیم کی میعاد","zh":"Muqeem 到期日"},"Ajeer  Expiry Date":{"en":"Ajeer Expiry Date","ar":"تاريخ انتهاء أجير","ur":"اجیر کی میعاد","zh":"Ajeer 到期日"},"Previous SE ID Expiry Date":{"en":"Previous SE ID Expiry Date","ar":"انتهاء بطاقة SE السابقة","ur":"پچھلی SE ID کی میعاد","zh":"上张 SE ID 到期日"},"SE ID Expiry Date":{"en":"SE ID Expiry Date","ar":"تاريخ انتهاء بطاقة SE","ur":"SE ID کی میعاد","zh":"SE ID 到期日"},"SE ID Validity (Months) ":{"en":"SE ID Validity (Months)","ar":"صلاحية بطاقة SE (بالأشهر)","ur":"SE ID کی مدت (ماہ)","zh":"SE ID 有效期（月）"},"SE ID Status":{"en":"SE ID Status","ar":"حالة بطاقة SE","ur":"SE ID کی حالت","zh":"SE ID 状态"},"Qiwa Contract Start Date":{"en":"Qiwa Contract Start Date","ar":"بداية عقد قوى","ur":"قویٰ معاہدہ شروع ہونے کی تاریخ","zh":"Qiwa 合同开始日期"},"Qiwa Contract End Date":{"en":"Qiwa Contract End Date","ar":"نهاية عقد قوى","ur":"قویٰ معاہدہ ختم ہونے کی تاریخ","zh":"Qiwa 合同结束日期"},"Contract Duration":{"en":"Contract Duration","ar":"مدة العقد","ur":"معاہدے کی مدت","zh":"合同期限"},"Medical Insurance Status":{"en":"Medical Insurance Expiry / Status","ar":"انتهاء / حالة التأمين الطبي","ur":"میڈیکل انشورنس کی میعاد / حالت","zh":"医疗保险到期日 / 状态"},"Blood Type":{"en":"Blood Type","ar":"فصيلة الدم","ur":"بلڈ گروپ","zh":"血型"},"Work Permit S/R ":{"en":"Work Permit S/R","ar":"تصريح العمل S/R","ur":"ورک پرمٹ S/R","zh":"工作许可 S/R"},"Safety Nebosh Certificated  ":{"en":"Safety NEBOSH Certificate","ar":"شهادة NEBOSH للسلامة","ur":"سیفٹی NEBOSH سرٹیفکیٹ","zh":"NEBOSH 安全证书"},"Phone Number":{"en":"Phone Number","ar":"رقم الجوال","ur":"فون نمبر","zh":"电话号码"},"Notes":{"en":"Notes","ar":"ملاحظات","ur":"نوٹس","zh":"备注"}};
 const FIELDS = [["Name","text"],["Iqama No.","text"],["Sponsor","text"],["Nationality","text"],["Previous Iqama Expiry Date","date"],["Iqama Expiry Date","date"],["Iqama Validity (Months) ","number"],["Muqeem Expiry Date","date"],["Ajeer  Expiry Date","date"],["Previous SE ID Expiry Date","date"],["SE ID Expiry Date","date"],["SE ID Validity (Months) ","number"],["SE ID Status","text"],["Qiwa Contract Start Date","date"],["Qiwa Contract End Date","date"],["Contract Duration","number"],["Medical Insurance Status","text"],["Blood Type","text"],["Work Permit S/R ","text"],["Safety Nebosh Certificated  ","text"],["Phone Number","text"],["Notes","textarea"]];
 const DATE_COLS = ["Previous Iqama Expiry Date","Iqama Expiry Date","Muqeem Expiry Date","Ajeer  Expiry Date","Previous SE ID Expiry Date","SE ID Expiry Date","Qiwa Contract Start Date","Qiwa Contract End Date","Medical Insurance Status"];
@@ -181,7 +282,7 @@ function dayDiff(v){
 }
 function formatDate(v){
   const d=parseDate(v);if(!d){const s=clean(v);return s&&s!=="N/A"&&!s.startsWith("#")?escapeHtml(s):"—"}
-  return new Intl.DateTimeFormat(lang==="zh"?"zh-CN":lang==="ar"?"ar-SA":lang==="ur"?"ur-PK":"en-GB",{year:"numeric",month:"short",day:"2-digit",timeZone:"UTC"}).format(d);
+  return new Intl.DateTimeFormat(locale(),{year:"numeric",month:"short",day:"2-digit",timeZone:"UTC"}).format(d);
 }
 function initials(name){return clean(name).split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()||"M"}
 function docState(days){
@@ -198,68 +299,182 @@ function statusFor(s){
   if(ds.length)return ["green",tr("okLabel")];
   return ["gray",tr("noDateLabel")];
 }
-function remainingCol(col){
- const map={"Iqama Remaning days":"Iqama Expiry Date","Muqeem Remaning days":"Muqeem Expiry Date","Ajeer Remaning days":"Ajeer  Expiry Date","SE ID Remaning days":"SE ID Expiry Date","Qiwa Remaning days":"Qiwa Contract End Date","Medical Insurance Remaning days":"Medical Insurance Status"};
- return dayDiff((staff&&staff[0]&&map[col])?null:null);
-}
 function documentsList(){
  const out=[];
  staff.forEach(s=>DOCS.forEach(([col,key])=>{
    const d=parseDate(s[col]);if(!d)return;
    const days=dayDiff(s[col]);
-   out.push({name:s["Name"],sponsor:s["Sponsor"],doc:tr(key),date:s[col],days,state:docState(days),id:s["Iqama No."]});
+   out.push({name:s["Name"],sponsor:s["Sponsor"],doc:tr(key),date:s[col],days,state:docState(days),col,id:s._id});
  }));
  return out.sort((a,b)=>a.days-b.days);
 }
+const $ = id => document.getElementById(id);
+const RTL=()=>document.documentElement.dir==="rtl";
+const locale=()=>({ar:"ar-SA-u-ca-gregory-nu-latn",ur:"ur-PK-u-nu-latn",zh:"zh-CN"}[lang]||"en-GB");
+const VIEWS=["overview","employees","documents","employee","updates","accounts","mine"];
 function setLanguage(){
  document.documentElement.lang=lang;
  document.documentElement.dir=(lang==="ar"||lang==="ur")?"rtl":"ltr";
- document.body.classList.toggle("lang-ar",lang==="ar");
- document.body.classList.toggle("lang-ur",lang==="ur");
- document.getElementById("language").value=lang;
- document.getElementById("appTitle").textContent=tr("appTitle");
- document.getElementById("subtitle").textContent=tr("subtitle");
- document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;el.textContent=tr(k)});
- document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>el.placeholder=tr(el.dataset.i18nPlaceholder));
- document.getElementById("regionNotice").textContent=tr("regionNote");
- document.getElementById("localNotice").textContent=tr("localNote");
- document.getElementById("localNotice2").textContent=tr("localNote");
- showAuth(authMode,authMessage);
- setLive(live);
- render();
+ $("language").value=lang;
+ $("appTitle").textContent=tr("appTitle");$("subtitle").textContent=tr("subtitle");
+ document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=tr(el.dataset.i18n)});
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{el.placeholder=tr(el.dataset.i18nPlaceholder)});
+ [["signOutBtn","signOut"],["menuBtn","menu"],["themeBtn","theme"]].forEach(([id,k])=>{$(id).title=tr(k);$(id).setAttribute("aria-label",tr(k))});
+ showAuth(authMode,authMessage);setLive(live);render();
 }
-function setView(view){
- activeView=view;
- ["overview","employees","updates","accounts","mine"].forEach(v=>{
-  document.getElementById(v+"View").classList.toggle("hidden",v!==view);
-  document.getElementById(v+"Tab")?.classList.toggle("active",v===view);
- });
+/* ---------- Navigation: the address keeps the open page, so Back and shared links work ---------- */
+let openId=null;
+function setView(view,id=null){
+ const hash="#"+view+(id?"/"+id:"");
+ if(location.hash===hash)route();else location.hash=hash;
 }
-function renderKpis(){
- const total=staff.length;
+function route(){
+ if(!me||authMode!==null)return;
+ let [view,id]=location.hash.slice(1).split("/");
+ if(!isAdmin())view="mine";
+ else if(!VIEWS.includes(view)||view==="mine"||(view==="employee"&&!id))view="overview";
+ const moved=view!==activeView||id!==openId;
+ activeView=view;openId=view==="employee"?id:null;
+ VIEWS.forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));
+ document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.view===(view==="employee"?"employees":view)));
+ document.body.classList.remove("nav-open");
+ if(moved)scrollTo(0,0);
+ if(view==="employee"&&history_.id!==openId)loadHistory().catch(fail);
+ renderTitle();renderEmployee();
+}
+addEventListener("hashchange",route);
+function renderTitle(){
+ if(authMode!==null){$("pageTitle").textContent=tr("appTitle");$("pageSub").textContent=tr("subtitle");return}
+ const [t,s]={overview:["dashboard","dashSub"],employees:["employees","employeesSub"],documents:["docsNav","docsSub"],employee:["employeeDetails","employeesSub"],updates:["updates","updatesSub"],accounts:["accounts","accountsSub"],mine:["myRecord","subtitle"]}[activeView]||["dashboard","dashSub"];
+ $("pageTitle").textContent=tr(t);$("pageSub").textContent=activeView==="employee"?clean(staff.find(x=>x._id===openId)?.["Name"]):tr(s);
+}
+document.addEventListener("click",e=>{
+ const nav=e.target.closest("[data-view]");if(nav){setView(nav.dataset.view);return}
+ const go=e.target.closest("[data-filter]");
+ if(go){$("docState").value=go.dataset.filter;$("docType").value=go.dataset.type||"";renderDocuments();setView("documents");return}
+ const sp=e.target.closest("[data-sponsor]");
+ if(sp){clearFilters();$("sponsorFilter").value=sp.dataset.sponsor;renderRows();setView("employees");return}
+ const act=e.target.closest("[data-emp]");
+ if(act){
+  const i=staff.findIndex(s=>s._id===act.dataset.id);if(i<0)return;
+  if(act.dataset.emp==="open")setView("employee",act.dataset.id);
+  if(act.dataset.emp==="edit")editEmployee(i);
+  if(act.dataset.emp==="delete")deleteEmployee(i);
+  return;
+ }
+ const row=e.target.closest("#staffRows tr[data-row]");if(row)setView("employee",row.dataset.row);
+});
+$("menuBtn").addEventListener("click",()=>document.body.classList.toggle("nav-open"));
+$("scrim").addEventListener("click",()=>document.body.classList.remove("nav-open"));
+$("themeBtn").addEventListener("click",()=>{
+ const dark=document.documentElement.dataset.theme!=="dark";
+ document.documentElement.dataset.theme=dark?"dark":"light";localStorage.setItem("mdc_theme",dark?"dark":"light");
+});
+/* Tooltips for every chart mark, by mouse or keyboard focus */
+function tipFor(e){
+ const el=e.target.closest?.("[data-tip]");$("tip").classList.toggle("hidden",!el);if(!el)return;
+ $("tip").textContent=el.dataset.tip;
+ const r=el.getBoundingClientRect(),t=$("tip").getBoundingClientRect();
+ $("tip").style.left=Math.min(innerWidth-t.width-8,Math.max(8,r.left+r.width/2-t.width/2))+"px";
+ $("tip").style.top=(r.top>t.height+12?r.top-t.height-7:r.bottom+7)+"px";
+}
+["mouseover","focusin"].forEach(n=>document.addEventListener(n,tipFor));
+document.addEventListener("scroll",()=>$("tip").classList.add("hidden"),true);
+
+/* ---------- Dashboard ---------- */
+const STATES=[["green","okLabel"],["amber","due30"],["red","expiredLabel"]];
+function tally(docs){const n={green:0,amber:0,red:0};docs.forEach(d=>n[d.state]++);n.total=docs.length;n.pct=docs.length?Math.round(n.green/docs.length*100):0;return n}
+function stack(n){return `<div class="stack">${STATES.map(([c])=>n[c]?`<i class="s-${c}" style="flex:${n[c]}"></i>`:"").join("")||'<i class="s-track" style="flex:1"></i>'}</div>`}
+const tipText=n=>STATES.map(([c,k])=>`${tr(k)}: ${n[c]}`).join("\n");
+function ring(n,size,width,center){
+ const r=(size-width)/2,len=2*Math.PI*r;let at=0;
+ const arcs=STATES.map(([c,k])=>{
+  if(!n[c])return "";
+  const part=n[c]/n.total*len,gap=part<len&&part>4?2:0,off=at;at+=part;
+  return `<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--${c})" stroke-width="${width}" stroke-dasharray="${part-gap} ${len-part+gap}" stroke-dashoffset="${-off}" data-tip="${escapeHtml(tr(k))}: ${n[c]}"/>`;
+ }).join("");
+ return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${escapeHtml(tipText(n))}"><g transform="rotate(-90 ${size/2} ${size/2})"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--track)" stroke-width="${width}" stroke-opacity="${n.total?0:1}"/>${arcs}</g><text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-weight="800" font-size="${size/5.200}" fill="${center||"var(--ink)"}">${n.pct}%</text></svg>`;
+}
+function renderDashboard(){
+ const docs=documentsList(),n=tally(docs),total=staff.length;
  const saudis=staff.filter(s=>/saudi/i.test(clean(s["Nationality"]))).length;
- const docs=documentsList();
- const expired=docs.filter(x=>x.days<0).length;
- const due=docs.filter(x=>x.days>=0&&x.days<=30).length;
- const items=[
-  ["totalStaff",total,"MDC"],["expats",total-saudis,""],["saudis",saudis,""],
-  ["expiredDocs",expired,""],["dueSoon",due,""]
- ];
- document.getElementById("kpis").innerHTML=items.map(([k,v,h],i)=>`<div class="kpi"><div class="label">${tr(k)}</div><div class="value">${v}</div><div class="hint">${i===0?tr("records"):""}</div></div>`).join("");
+ const late=new Set(docs.filter(d=>d.days<0).map(d=>d.id)).size;
+ $("kpis").innerHTML=[
+  [`data-view="employees"`,"totalStaff",total,"c-brand",`${total-saudis} ${tr("expats")} · ${saudis} ${tr("saudis")}`],
+  [`data-filter="green"`,"validDocs",n.pct+"%","c-green",`${n.green} / ${n.total}`],
+  [`data-filter="amber"`,"dueSoon",n.amber,"c-amber",tr("docUnit")],
+  [`data-filter="red"`,"expiredDocs",n.red,"c-red",`${tr("affected")}: ${late}`]
+ ].map(([a,k,v,c,h])=>`<button class="kpi" ${a}><span>${tr(k)}</span><b class="${c}">${v}</b><small>${h}</small></button>`).join("");
+ $("statusLegend").innerHTML=STATES.map(([c,k])=>`<span><i class="s-${c}"></i>${tr(k)}</span>`).join("");
+ // Spelling variants such as "sunlight" and "Sunlight" are one sponsor.
+ const groups=new Map();
+ staff.forEach(s=>{const name=clean(s["Sponsor"])||"N/A",k=name.toLowerCase();if(!groups.has(k))groups.set(k,{name,count:0,docs:[]});groups.get(k).count++});
+ docs.forEach(d=>groups.get((clean(d.sponsor)||"N/A").toLowerCase()).docs.push(d));
+ const sorted=[...groups.values()].sort((a,b)=>b.count-a.count);
+ const rowsShown=sorted.slice(0,8),rest=sorted.slice(8);
+ if(rest.length)rowsShown.push({name:`${tr("others")} (${rest.length})`,count:rest.reduce((a,g)=>a+g.count,0),docs:rest.flatMap(g=>g.docs),rest:true});
+ $("sponsorChart").innerHTML=rowsShown.map(g=>{const t=tally(g.docs);return `<div class="prow"><div class="n" title="${escapeHtml(g.name)}">${g.rest?`<span>${escapeHtml(g.name)}</span>`:`<button class="linklike" dir="auto" data-sponsor="${escapeHtml(g.name)}">${escapeHtml(g.name)}</button>`}<span class="muted">· ${g.count}</span></div><div data-tip="${escapeHtml(g.name+"\n"+tipText(t))}" tabindex="0">${stack(t)}</div><div class="v">${t.green}/${t.total} · ${t.pct}%</div></div>`}).join("")||`<div class="empty">${tr("noRecords")}</div>`;
+ $("donutChart").innerHTML=`<div class="donut">${ring(n,170,20)}<div class="donut-legend">${STATES.map(([c,k])=>`<span><i class="s-${c}"></i>${tr(k)}: <b>${n[c]}</b></span>`).join("")}</div></div>`;
+ const now=new Date(),months=Array.from({length:12},(_,i)=>({d:new Date(Date.UTC(now.getFullYear(),now.getMonth()+i,1)),n:0}));
+ docs.filter(d=>d.days>=0).forEach(d=>{const t=parseDate(d.date),i=(t.getUTCFullYear()-now.getFullYear())*12+t.getUTCMonth()-now.getMonth();if(months[i])months[i].n++});
+ const max=Math.max(1,...months.map(m=>m.n));
+ $("monthChart").innerHTML=`<div class="cols">${months.map(m=>{const f=o=>new Intl.DateTimeFormat(locale(),{...o,timeZone:"UTC"}).format(m.d);return `<div class="col" tabindex="0" data-tip="${escapeHtml(f({month:"long",year:"numeric"}))}: ${m.n}"><b>${m.n||""}</b><i style="height:${m.n/max*82}%"></i><span>${escapeHtml(f({month:"short"}))}</span></div>`}).join("")}</div>`;
+ $("typeChart").innerHTML=DOCS.map(([col,key])=>{const t=tally(docs.filter(d=>d.col===col));return `<button class="item" data-filter="attention" data-type="${escapeHtml(col)}"><strong>${tr(key)}</strong><span>${t.red?`<span class="pill red">${t.red} ${tr("expiredLabel")}</span> `:""}${t.amber?`<span class="pill amber">${t.amber} ${tr("dueLabel")}</span>`:""}${t.red+t.amber?"":`<span class="pill green">${tr("okLabel")}</span>`}</span></button>`}).join("");
+ const soon=docs.filter(d=>d.days<=90).slice(0,10);
+ $("alertList").innerHTML=soon.map(docItem).join("")||`<div class="empty">${tr("noExpiry")}</div>`;
+ $("navStaff").textContent=total;$("navDocs").textContent=n.red;$("navDocs").classList.toggle("hidden",!n.red);
+ const own=isAdmin();
+ $("sideCard").innerHTML=`${ring(n,58,8,"#fff")}<div><small>${tr("validDocs")}</small><strong>${n.green} / ${n.total}</strong><small>${tr(own?"docUnit":"myRecord")}</small></div>`;
+ const name=isAdmin()?me.login_id:staff[0]?.["Name"]||me?.login_id||"";
+ $("userName").textContent=name;$("userName").title=name;$("userAvatar").textContent=initials(name);$("userRole").textContent=me?tr(isAdmin()?"roleAdmin":"roleEmployee"):"";
 }
-function renderAlerts(){
- const docs=documentsList().filter(x=>x.days<=90).slice(0,12);
- const el=document.getElementById("alertList");
- if(!docs.length){el.innerHTML=`<div class="empty">${tr("noExpiry")}</div>`;return}
- el.innerHTML=docs.map(x=>`<div class="alert-item"><div><strong>${escapeHtml(x.name)}</strong><small>${escapeHtml(x.doc)} · ${formatDate(x.date)} · ${escapeHtml(x.sponsor||"")}</small></div><span class="pill ${x.state}">${x.days<0?`${Math.abs(x.days)} ${tr("days")} · ${tr("expiredLabel")}`:`${x.days} ${tr("days")}`}</span></div>`).join("");
+function daysPill(days){return `<span class="pill ${docState(days)}">${days===null?tr("noDateLabel"):days<0?`${tr("expiredLabel")} · ${-days} ${tr("days")}`:`${days} ${tr("days")}`}</span>`}
+function docItem(d){return `<button class="item" data-emp="open" data-id="${escapeHtml(d.id)}"><span><strong>${escapeHtml(d.name)}</strong><small><bdi>${escapeHtml(d.doc)}</bdi> · <bdi>${formatDate(d.date)}</bdi> · <bdi>${escapeHtml(d.sponsor||"")}</bdi></small></span>${daysPill(d.days)}</button>`}
+function renderDocuments(){
+ const fill=(id,opts)=>{const el=$(id),old=el.value;el.innerHTML=opts.map(([v,t])=>`<option value="${escapeHtml(v)}">${escapeHtml(t)}</option>`).join("");el.value=opts.some(o=>o[0]===old)?old:opts[0][0]};
+ fill("docState",[["attention",tr("needAction")],["red",tr("expired")],["amber",tr("due30")],["green",tr("active")],["",tr("all")]]);
+ fill("docType",[["",tr("allTypes")],...DOCS.map(([c,k])=>[c,tr(k)])]);
+ const st=$("docState").value,ty=$("docType").value;
+ const list=documentsList().filter(d=>(!ty||d.col===ty)&&(!st||(st==="attention"?d.days<=30:d.state===st)));
+ $("docCount").textContent=list.length;
+ $("docList").innerHTML=list.map(docItem).join("")||`<div class="empty">${tr("noExpiry")}</div>`;
 }
-function renderBreakdown(){
- const groups={};staff.forEach(s=>{const k=clean(s["Sponsor"])||"N/A";groups[k]=(groups[k]||0)+1});
- const sorted=Object.entries(groups).sort((a,b)=>b[1]-a[1]);
- const max=Math.max(1,...sorted.map(x=>x[1]));
- document.getElementById("breakdown").innerHTML=sorted.map(([name,n])=>`<div class="barrow"><div title="${escapeHtml(name)}">${escapeHtml(name.length>21?name.slice(0,20)+"…":name)}</div><div class="bartrack"><div class="barfill" style="width:${n/max*100}%"></div></div><div class="barcount">${n}</div></div>`).join("");
+["docState","docType"].forEach(id=>$(id).addEventListener("input",renderDocuments));
+
+/* ---------- One employee, everything on one page ---------- */
+let history_={id:null,rows:[]};
+async function loadHistory(){
+ const id=openId;if(!id)return;
+ const r=await rows(db.from("staff_changes").select("*").eq("staff_id",id).order("changed_at",{ascending:false}).limit(30));
+ if(id===openId){history_={id,rows:r};renderEmployee()}
 }
-function uniqueValues(field){return [...new Set(staff.map(s=>clean(s[field])).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
+function renderEmployee(){
+ if(activeView==="mine"){
+  const s=isAdmin()?null:staff[0];
+  $("mineView").innerHTML=s?employeePage(s):`<div class="panel empty">${tr("notLinked")}</div>`;return;
+ }
+ if(activeView!=="employee")return;
+ const s=staff.find(x=>x._id===openId);
+ $("employeeView").innerHTML=s?employeePage(s):`<div class="panel empty">${tr("noRecords")}</div>`;
+}
+function employeePage(s){
+ const admin=isAdmin(),id=escapeHtml(s._id),[cls,txt]=statusFor(s),docCols=DOCS.map(d=>d[0]);
+ const value=(f,type)=>{const v=clean(s[f]);return v?type==="date"?formatDate(v):`<bdi>${escapeHtml(v)}</bdi>`:"—"};
+ const facts=list=>`<dl class="facts">${list.map(([f,t])=>`<div><dt>${escapeHtml(lbl(f))}</dt><dd>${value(f,t)}</dd></div>`).join("")}</dl>`;
+ const personal=["Name","Iqama No.","Sponsor","Nationality","Phone Number","Blood Type"],other=["Work Permit S/R ","Safety Nebosh Certificated  ","Notes"];
+ const pick=names=>names.map(n=>FIELDS.find(f=>f[0]===n));
+ const rest=FIELDS.filter(([f])=>!docCols.includes(f)&&!personal.includes(f)&&!other.includes(f));
+ const panel=(title,body)=>`<div class="panel"><div class="panel-head"><h2>${title}</h2></div><div class="panel-body">${body}</div></div>`;
+ const a=accountOf(s._id);
+ return `${admin?`<p style="margin:0 0 14px"><button class="btn ghost small" data-view="employees">${RTL()?"→":"←"} ${tr("employees")}</button></p>`:""}
+ <div class="panel hero"><div class="avatar">${escapeHtml(initials(s["Name"]))}</div><div><h2>${escapeHtml(s["Name"])}</h2><span class="muted">${escapeHtml([s["Sponsor"],s["Nationality"]].map(clean).filter(Boolean).join(" · "))}</span> <span class="pill ${cls}">${txt}</span></div>
+  <div class="acts"><button class="btn primary" data-emp="edit" data-id="${id}">${tr(admin?"edit":"updateMine")}</button>${admin?`<button class="btn danger" data-emp="delete" data-id="${id}">${tr("delete")}</button>`:""}</div></div>
+ <div class="docs">${DOCS.map(([col,key])=>{const d=dayDiff(s[col]);return `<div class="doc ${docState(d)}"><span>${tr(key)}</span><b>${formatDate(s[col])}</b>${daysPill(d)}</div>`}).join("")}</div>
+ <div class="grid"><div class="stackcol">${panel(tr("personal"),facts(pick(personal)))}${panel(tr("documents"),facts(rest))}</div>
+ <div class="stackcol">${panel(tr("other"),facts(pick(other)))}${admin?panel(tr("accounts"),`<p style="margin:4px 0 12px">${accountPill(a)} ${a?`<bdi dir="ltr">${escapeHtml(a.login_id)}</bdi>`:""}</p><div class="table-actions" style="flex-wrap:wrap">${accountButtons(s,a)}</div>`)+panel(tr("history"),`<div class="list">${history_.id===s._id&&history_.rows.length?history_.rows.map(c=>changeItem(c,true)).join(""):`<div class="empty">${tr("noUpdates")}</div>`}</div>`):""}</div></div>`;
+}
+function uniqueValues(field){const m=new Map();staff.forEach(s=>{const v=clean(s[field]);if(v&&!m.has(v.toLowerCase()))m.set(v.toLowerCase(),v)});return [...m.values()].sort((a,b)=>a.localeCompare(b))}
+const same=(a,b)=>clean(a).toLowerCase()===clean(b).toLowerCase();
 function populateSelect(id,values,allKey){
  const el=document.getElementById(id),old=el.value;
  el.innerHTML=`<option value="">${tr(allKey)}</option>`+values.map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
@@ -278,9 +493,9 @@ function filteredStaff(){
  return staff.map((s,i)=>({s,i})).filter(({s})=>{
   const hay=[s["Name"],s["Iqama No."],s["Phone Number"],s["Sponsor"],s["Nationality"]].join(" ").toLowerCase();
   if(q&&!hay.includes(q))return false;
-  if(sponsor&&clean(s["Sponsor"])!==sponsor)return false;
-  if(nat&&clean(s["Nationality"])!==nat)return false;
-  if(se&&clean(s["SE ID Status"])!==se)return false;
+  if(sponsor&&!same(s["Sponsor"],sponsor))return false;
+  if(nat&&!same(s["Nationality"],nat))return false;
+  if(se&&!same(s["SE ID Status"],se))return false;
   if(ex){
    const vals=DOCS.map(d=>dayDiff(s[d[0]])).filter(v=>v!==null);
    if(ex==="noDate"&&vals.length)return false;
@@ -292,32 +507,30 @@ function filteredStaff(){
  });
 }
 function cellDate(s,col){
- const days=dayDiff(s[col]),date=formatDate(s[col]);
- if(days===null)return `<span class="muted">—</span>`;
- return `<div>${date}</div><div class="sub">${days<0?`${Math.abs(days)} ${tr("days")} · ${tr("expiredLabel")}`:`${days} ${tr("days")}`}</div>`;
+ const days=dayDiff(s[col]);
+ return days===null?`<span class="muted">—</span>`:`<div>${formatDate(s[col])}</div><div style="margin-top:4px">${daysPill(days)}</div>`;
 }
 function renderRows(){
- const rows=filteredStaff(),tbody=document.getElementById("staffRows");
- document.getElementById("recordCount").textContent=`${rows.length} / ${staff.length} ${tr("records")}`;
- document.getElementById("emptyState").classList.toggle("hidden",rows.length>0);
- tbody.innerHTML=rows.map(({s,i})=>{
-  const [cls,txt]=statusFor(s);
-  return `<tr>
-   <td><div class="person"><div class="avatar">${initials(s["Name"])}</div><div><div class="pname">${escapeHtml(s["Name"])}</div><div class="sub">${escapeHtml(s["Nationality"]||"")}</div></div></div></td>
-   <td>${escapeHtml(s["Iqama No."]||"—")}</td><td>${escapeHtml(s["Sponsor"]||"—")}</td><td>${escapeHtml(s["Nationality"]||"—")}</td>
-   <td>${cellDate(s,"Iqama Expiry Date")}</td><td>${cellDate(s,"Muqeem Expiry Date")}</td><td>${cellDate(s,"Ajeer  Expiry Date")}</td><td>${cellDate(s,"SE ID Expiry Date")}</td><td>${cellDate(s,"Qiwa Contract End Date")}</td><td>${cellDate(s,"Medical Insurance Status")}</td>
-   <td><span class="pill ${cls}">${txt}</span><div class="sub">${escapeHtml(s["SE ID Status"]||"")}</div></td>
-   <td><div class="table-actions"><button class="btn ghost small" onclick="editEmployee(${i})">${tr("view")}</button><button class="btn danger small" onclick="deleteEmployee(${i})">${tr("delete")}</button></div></td>
+ const shown=filteredStaff();
+ $("recordCount").textContent=`${shown.length} / ${staff.length} ${tr("records")}`;
+ $("emptyState").classList.toggle("hidden",shown.length>0);
+ $("staffRows").innerHTML=shown.map(({s})=>{
+  const [cls,txt]=statusFor(s),id=escapeHtml(s._id);
+  return `<tr data-row="${id}">
+   <td class="sticky-s"><div class="person"><div class="avatar">${escapeHtml(initials(s["Name"]))}</div><div class="pname"><button class="linklike" data-emp="open" data-id="${id}">${escapeHtml(s["Name"])}</button><div class="sub">${escapeHtml(s["Nationality"]||"")}</div></div></div></td>
+   <td class="c-hide">${escapeHtml(s["Iqama No."]||"—")}</td><td class="c-hide" style="white-space:normal;min-width:110px">${escapeHtml(s["Sponsor"]||"—")}</td>
+   <td><span class="pill ${cls}">${txt}</span></td>${DOCS.map(([col])=>`<td class="c-doc">${cellDate(s,col)}</td>`).join("")}
+   <td class="sticky-e"><div class="table-actions"><button class="btn ghost small" data-emp="open" data-id="${id}">${tr("open")}</button><button class="btn danger small c-hide" data-emp="delete" data-id="${id}">${tr("delete")}</button></div></td>
   </tr>`;
  }).join("");
 }
-function render(){renderKpis();renderAlerts();renderBreakdown();setupFilters();renderRows();renderMine();renderChanges();renderAccounts()}
+function render(){renderTitle();setupFilters();renderDashboard();renderRows();renderDocuments();renderChanges();renderAccounts();renderEmployee()}
 function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2500)}
 function openModal(index=null){
  const s=index===null?{}:staff[index];
  editing=index===null?null:s;
  document.getElementById("modalTitle").textContent=index===null?tr("add"):tr("employeeDetails");
- document.getElementById("formHint").textContent=tr(isAdmin()?"addHint":"employeeHint");
+ document.getElementById("formHint").textContent=index!==null&&isAdmin()?"":tr(isAdmin()?"addHint":"employeeHint");
  const form=document.getElementById("formFields");
  let html="";
  FIELDS.forEach(([field,type],idx)=>{
@@ -349,7 +562,7 @@ function formChanges(){
 async function deleteEmployee(i){
  const s=staff[i];
  if(!confirm(`${tr("confirmDelete")}\n${s["Name"]}`))return;
- try{await rows(db.from("staff").delete().eq("id",s._id));await loadData();toast(tr("recordDeleted"))}catch(e){fail(e)}
+ try{await rows(db.from("staff").delete().eq("id",s._id));if(activeView==="employee")setView("employees");await loadData();toast(tr("recordDeleted"))}catch(e){fail(e)}
 }
 function excelToValue(h,v){
  if(DATE_COLS.includes(h)){
@@ -421,11 +634,7 @@ function exportExcel(){
  toast(tr("exportDone"));
 }
 document.getElementById("language").addEventListener("change",e=>{lang=e.target.value;localStorage.setItem("mdc_staff_lang",lang);setLanguage()});
-document.getElementById("overviewTab").addEventListener("click",()=>setView("overview"));
-document.getElementById("employeesTab").addEventListener("click",()=>setView("employees"));
-document.getElementById("updatesTab").addEventListener("click",()=>setView("updates"));
-document.getElementById("accountsTab").addEventListener("click",()=>setView("accounts"));
-document.getElementById("viewAllBtn").addEventListener("click",()=>{setView("employees");document.getElementById("expiryFilter").value="";renderRows()});
+$("viewAllBtn").addEventListener("click",()=>{$("docState").value="attention";$("docType").value="";renderDocuments();setView("documents")});
 document.getElementById("addBtn").addEventListener("click",addEmployee);
 document.getElementById("closeModal").addEventListener("click",closeModal);
 document.getElementById("cancelModal").addEventListener("click",closeModal);
@@ -445,9 +654,8 @@ document.getElementById("importBtn").addEventListener("click",()=>document.getEl
 document.getElementById("fileInput").addEventListener("change",e=>{const f=e.target.files[0];if(f)importExcel(f);e.target.value=""});
 document.getElementById("exportBtn").addEventListener("click",exportExcel);
 ["searchInput","sponsorFilter","nationalityFilter","seFilter","expiryFilter"].forEach(id=>document.getElementById(id).addEventListener("input",renderRows));
-document.getElementById("clearFilters").addEventListener("click",()=>{
- ["searchInput","sponsorFilter","nationalityFilter","seFilter","expiryFilter"].forEach(id=>document.getElementById(id).value="");renderRows()
-});
+function clearFilters(){["searchInput","sponsorFilter","nationalityFilter","seFilter","expiryFilter"].forEach(id=>{$(id).value=""})}
+$("clearFilters").addEventListener("click",()=>{clearFilters();renderRows()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 /* ---------- Supabase: sign-in, roles, live data ---------- */
 const COLS = {"No":"no","Name":"name","Iqama No.":"iqama_no","Sponsor":"sponsor","Nationality":"nationality","Previous Iqama Expiry Date":"prev_iqama_expiry","Iqama Expiry Date":"iqama_expiry","Iqama Validity (Months) ":"iqama_validity_months","Muqeem Expiry Date":"muqeem_expiry","Ajeer  Expiry Date":"ajeer_expiry","Previous SE ID Expiry Date":"prev_se_id_expiry","SE ID Expiry Date":"se_id_expiry","SE ID Validity (Months) ":"se_id_validity_months","SE ID Status":"se_id_status","Qiwa Contract Start Date":"qiwa_contract_start","Qiwa Contract End Date":"qiwa_contract_end","Contract Duration":"contract_duration","Medical Insurance Status":"medical_insurance_expiry","Blood Type":"blood_type","Work Permit S/R ":"work_permit_sr","Safety Nebosh Certificated  ":"safety_nebosh","Phone Number":"phone","Notes":"notes"};
@@ -456,7 +664,6 @@ const LOGIN_DOMAIN = "staff.mdc.invalid"; // must match the manage-account funct
 const configured = SUPABASE_URL && SUPABASE_KEY && window.supabase;
 const db = configured ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 let me = null, profiles = [], changes = [], channel = null, pollTimer = null, reloadTimer = null, live = false;
-const $ = id => document.getElementById(id);
 const isAdmin = () => me?.role === "admin";
 const fail = e => { console.error(e); toast(friendlyError(e)); };
 function friendlyError(e){
@@ -494,6 +701,7 @@ async function loadData(){
  ]);
  if(seq!==loadSeq||!me)return;
  staff=s.map(fromRow);profiles=p;changes=c;render();
+ if(openId)await loadHistory();
 }
 function reloadSoon(){clearTimeout(reloadTimer);reloadTimer=setTimeout(()=>loadData().catch(e=>{console.error(e);setLive(false)}),250)}
 function setLive(on){live=on;const el=$("liveState");el.textContent=tr(on?"live":"reconnecting");el.classList.toggle("green",on);el.classList.toggle("amber",!on)}
@@ -509,6 +717,9 @@ function showAuth(mode,message=""){
  authMode=mode;authMessage=message;
  $("authView").classList.toggle("hidden",mode===null);
  $("appShell").classList.toggle("hidden",mode!==null);
+ $("page").classList.toggle("with-side",mode===null);
+ document.querySelectorAll(".employee-only").forEach(el=>el.classList.toggle("hidden",mode!==null||isAdmin()));
+ renderTitle();
  document.querySelectorAll(".signed-in").forEach(el=>el.classList.toggle("hidden",mode!==null));
  document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("hidden",mode!==null||!isAdmin()));
  $("loginForm").classList.toggle("hidden",mode!=="login");
@@ -524,14 +735,14 @@ async function enter(){
  if(!p||!p.active){await signOut();showAuth("login",tr("accountDisabled"));return}
  me=p;
  if(p.must_change_password){showAuth("password");return}
- showAuth(null);setView(isAdmin()?"overview":"mine");
+ showAuth(null);route();
  await loadData();
  if(me&&!channel)subscribe();
 }
 async function signOut(){
  if(channel){db.removeChannel(channel);channel=null}
  clearInterval(pollTimer);clearTimeout(reloadTimer);
- me=null;staff=[];profiles=[];changes=[];closeModal();$("credModal").classList.remove("open");
+ me=null;staff=[];profiles=[];changes=[];openId=null;history_={id:null,rows:[]};document.body.classList.remove("nav-open");closeModal();$("credModal").classList.remove("open");
  await db.auth.signOut({scope:"local"});
  render();showAuth("login");
 }
@@ -563,28 +774,16 @@ $("passwordForm").addEventListener("submit",e=>{
 });
 $("signOutBtn").addEventListener("click",()=>signOut().catch(fail));
 
-/* ---------- Employee's own page ---------- */
-function renderMine(){
- const s=isAdmin()?null:staff[0];
- $("mineName").textContent=s?s["Name"]:tr("notLinked");
- $("mineEdit").classList.toggle("hidden",!s);
- $("mineDocs").innerHTML=!s?"":DOCS.map(([col,key])=>{
-  const days=dayDiff(s[col]);
-  return `<div class="alert-item"><div><strong>${escapeHtml(tr(key))}</strong><small>${formatDate(s[col])}</small></div><span class="pill ${docState(days)}">${days===null?stateLabel(days):days<0?`${-days} ${tr("days")} · ${tr("expiredLabel")}`:`${days} ${tr("days")}`}</span></div>`;
- }).join("");
-}
-$("mineEdit").addEventListener("click",()=>editEmployee(0));
-
 /* ---------- Team updates (supervisor) ---------- */
 const HEADER_OF=Object.fromEntries(Object.entries(COLS).map(([h,c])=>[c,h]));
-function formatTime(t){return new Intl.DateTimeFormat(lang==="zh"?"zh-CN":lang==="ar"?"ar-SA":lang==="ur"?"ur-PK":"en-GB",{dateStyle:"medium",timeStyle:"short"}).format(new Date(t))}
-function renderChanges(){
+function formatTime(t){return new Intl.DateTimeFormat(locale(),{dateStyle:"medium",timeStyle:"short"}).format(new Date(t))}
+function changeItem(c,own=false){
  const show=v=>v===null||v===""?"—":parseDate(v)?formatDate(v):escapeHtml(v);
- $("changeList").innerHTML=changes.length?changes.map(c=>{
-  const detail=c.action==="update"?Object.entries(c.changes||{}).map(([k,[a,b]])=>`<small>${escapeHtml(lbl(HEADER_OF[k]||k))}: <bdi>${show(a)}</bdi> ${document.documentElement.dir==="rtl"?"←":"→"} <bdi>${show(b)}</bdi></small>`).join(""):`<small>${tr(c.action==="insert"?"recordAdded":"recordDeleted")}</small>`;
-  return `<div class="alert-item"><div><strong>${escapeHtml(c.staff_name)}</strong>${detail.replaceAll("<small>",'<small style="display:block;margin-top:3px">')}</div><small style="text-align:end">${escapeHtml(c.changed_by_name||"")}<br>${escapeHtml(formatTime(c.changed_at))}</small></div>`;
- }).join(""):`<div class="empty">${tr("noUpdates")}</div>`;
+ const detail=c.action==="update"?Object.entries(c.changes||{}).map(([k,[a,b]])=>`<small>${escapeHtml(lbl(HEADER_OF[k]||k))}: <bdi>${show(a)}</bdi> ${RTL()?"←":"→"} <bdi>${show(b)}</bdi></small>`).join(""):`<small>${tr(c.action==="insert"?"recordAdded":"recordDeleted")}</small>`;
+ const known=!own&&staff.some(s=>s._id===c.staff_id);
+ return `<div class="item"><div>${own?"":known?`<button class="linklike" data-emp="open" data-id="${escapeHtml(c.staff_id)}">${escapeHtml(c.staff_name)}</button>`:`<strong>${escapeHtml(c.staff_name)}</strong>`}${detail}</div><small style="text-align:end">${escapeHtml(c.changed_by_name||"")}<br>${escapeHtml(formatTime(c.changed_at))}</small></div>`;
 }
+function renderChanges(){$("changeList").innerHTML=changes.map(c=>changeItem(c)).join("")||`<div class="empty">${tr("noUpdates")}</div>`}
 
 /* ---------- Accounts (supervisor) ---------- */
 const accountOf=id=>profiles.find(p=>p.staff_id===id);
@@ -594,18 +793,23 @@ function renderAccounts(){
  $("createAllBtn").disabled=!missing||bulkRunning;
  $("accountRows").innerHTML=staff.map(s=>{
   const a=accountOf(s._id);
-  const state=!a?["gray","noAccount"]:!a.active?["red","disabled"]:a.must_change_password?["amber","notUsed"]:["green","activeAccount"];
-  const b=(act,key,cls="ghost")=>`<button class="btn ${cls} small" data-act="${act}" data-id="${escapeHtml(s._id)}">${tr(key)}</button>`;
-  const buttons=!a?b("create","createAccount"):a.role==="admin"?"":b("reset","resetPassword")+(a.active?b("disable","disable","danger"):b("enable","enable"));
-  return `<tr><td>${escapeHtml(s["Name"])}</td><td>${escapeHtml(a?a.login_id:"—")}</td><td><span class="pill ${state[0]}">${tr(state[1])}</span></td><td><div class="table-actions">${buttons}</div></td></tr>`;
+  return `<tr><td style="white-space:normal"><button class="linklike" data-emp="open" data-id="${escapeHtml(s._id)}">${escapeHtml(s["Name"])}</button></td><td class="c-hide">${escapeHtml(a?a.login_id:"—")}</td><td>${accountPill(a)}</td><td><div class="table-actions" style="flex-wrap:wrap">${accountButtons(s,a)}</div></td></tr>`;
  }).join("");
+}
+function accountPill(a){
+ const [c,k]=!a?["gray","noAccount"]:!a.active?["red","disabled"]:a.must_change_password?["amber","notUsed"]:["green","activeAccount"];
+ return `<span class="pill ${c}">${tr(k)}</span>`;
+}
+function accountButtons(s,a){
+ const b=(act,key,cls="ghost")=>`<button class="btn ${cls} small" data-act="${act}" data-id="${escapeHtml(s._id)}">${tr(key)}</button>`;
+ return !a?b("create","createAccount"):a.role==="admin"?"":b("reset","resetPassword")+(a.active?b("disable","disable","danger"):b("enable","enable"));
 }
 async function callAccount(body){
  const {data,error}=await db.functions.invoke("manage-account",{body});
  if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch{}throw new Error(m)}
  return data;
 }
-$("accountRows").addEventListener("click",e=>{
+document.addEventListener("click",e=>{
  const btn=e.target.closest("button[data-act]");if(!btn)return;
  const act=btn.dataset.act,staff_id=btn.dataset.id,name=staff.find(s=>s._id===staff_id)?.["Name"];
  if((act==="reset"||act==="disable")&&!confirm(`${tr(act==="reset"?"resetPassword":"disable")}: ${name}?`))return;
