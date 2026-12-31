@@ -656,7 +656,7 @@ function sectionPage(s,slug){
  return `<p style="margin:0 0 14px"><button class="btn ghost small" data-view="type" data-slug="${slug}">${RTL()?"→":"←"} ${tr(t.name)}</button></p>
  <div class="panel hero">${avatar(s)}<div><h2>${escapeHtml(s["Name"])}</h2><span class="muted">${escapeHtml([s["Sponsor"],s["Nationality"]].map(clean).filter(Boolean).join(" · "))}</span></div>
   <div class="acts"><button class="btn primary" data-emp="edit" data-field="${escapeHtml(t.col)}" data-id="${id}">${tr("edit")}</button></div></div>
- <div class="docs"><div class="doc wide ${docState(days)}"><span>${escapeHtml(lbl(t.col))}</span><b>${formatDate(s[t.col])}</b>${docPill(s,t.col)}${fileSlot(s._id,slug)}</div></div>
+ <div class="docs"><div class="doc wide ${docState(days)}"><span>${escapeHtml(lbl(t.col))}</span><b>${formatDate(s[t.col])}</b>${docPill(s,t.col)}${fileSlot(s._id,slug,false,true)}</div></div>
  <div class="grid"><div class="stackcol">${t.extra.length?panel(tr(t.name),facts(t.extra)):""}${panel(tr("personal"),facts(["Name","Iqama No.","Sponsor","Nationality","Phone Number"]))}</div>
  <div class="stackcol">${panel(tr("history"),`<div class="list">${log.map(c=>changeItem(c,true)).join("")||`<div class="empty">${tr("noUpdates")}</div>`}</div>`)}</div></div>`;
 }
@@ -679,10 +679,11 @@ let files=[],uploading=new Set(),fileTarget=null;
 const filesOf=(id,kind)=>files.filter(f=>f.staff_id===id&&f.kind===kind);
 const drawFiles=()=>{renderEmployee();renderType()};
 const fileSize=n=>n<1048576?`${Math.max(1,Math.round(n/1024))} KB`:`${(n/1048576).toFixed(1)} MB`;
-function fileSlot(staffId,kind,compact=false){
+// viewOnly: download buttons and nothing that adds, changes or deletes.
+function fileSlot(staffId,kind,compact=false,viewOnly=false){
  const busyNow=uploading.has(staffId+kind),list=filesOf(staffId,kind);
- return `<div class="files">${list.map(f=>`<div class="file"><button class="linklike" data-file="open" data-id="${escapeHtml(f.id)}"><svg class="i"><use href="#i-clip"/></svg><bdi>${escapeHtml(f.file_name)}</bdi></button><small><bdi dir="ltr">${fileSize(f.size)}</bdi> · ${escapeHtml(formatDate(f.uploaded_at.slice(0,10)))}</small><span class="file-acts"><button class="btn ghost small" data-file="download" data-id="${escapeHtml(f.id)}"><svg class="i"><use href="#i-install"/></svg>${tr("download")}</button>${isAdmin()?`<button class="btn danger small" data-file="delete" data-id="${escapeHtml(f.id)}">${tr("delete")}</button>`:""}</span></div>`).join("")||(compact?"":`<div class="file muted">${tr("noFiles")}</div>`)}
-  <div class="file-add"><button class="btn ghost small" data-file="add" data-staff="${escapeHtml(staffId)}" data-kind="${kind}" ${busyNow?"disabled":""}>${tr(busyNow?"uploading":"addFile")}</button>${kind==="se"&&isAdmin()?photoButtons(staffId):""}</div></div>`;
+ return `<div class="files">${list.map(f=>`<div class="file"><button class="linklike" data-file="open" data-id="${escapeHtml(f.id)}"><svg class="i"><use href="#i-clip"/></svg><bdi>${escapeHtml(f.file_name)}</bdi></button><small><bdi dir="ltr">${fileSize(f.size)}</bdi> · ${escapeHtml(formatDate(f.uploaded_at.slice(0,10)))}</small><span class="file-acts"><button class="btn ghost small" data-file="download" data-id="${escapeHtml(f.id)}"><svg class="i"><use href="#i-install"/></svg>${tr("download")}</button>${isAdmin()&&!viewOnly?`<button class="btn danger small" data-file="delete" data-id="${escapeHtml(f.id)}">${tr("delete")}</button>`:""}</span></div>`).join("")||(compact?"":`<div class="file muted">${tr("noFiles")}</div>`)}
+  ${viewOnly?"":`<div class="file-add"><button class="btn ghost small" data-file="add" data-staff="${escapeHtml(staffId)}" data-kind="${kind}" ${busyNow?"disabled":""}>${tr(busyNow?"uploading":"addFile")}</button>${kind==="se"&&isAdmin()?photoButtons(staffId):""}</div>`}</div>`;
 }
 // Phone photos are several megabytes. A 2200 px copy stays readable and leaves out the photo's location data.
 async function prepareFile(file,longest=2200){
