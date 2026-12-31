@@ -52,6 +52,13 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .btn.danger{background:var(--redbg);color:var(--red);border-color:color-mix(in srgb,var(--red) 35%,transparent)}
 :root[data-theme=dark] .btn.danger,:root[data-theme=dark] .pill.red{color:#ffb0b0}
 .btn.small{padding:7px 12px;font-size:13px;border-radius:10px}.btn:disabled{opacity:.5;cursor:not-allowed}
+/* On a computer only the content scrolls. Its scrollbar sits on the right in every language: beside the menu in Arabic. */
+@media(min-width:901px){.page.with-side{height:100vh;height:100dvh;min-height:0;overflow-y:auto;outline:0}[dir=rtl] .page.with-side{direction:ltr;margin-left:0;margin-right:264px}[dir=rtl] .page.with-side>*{direction:rtl}}
+/* the table's sideways scrollbar stays at the bottom of the screen */
+.tablewrap{scrollbar-width:none}.tablewrap::-webkit-scrollbar{display:none}
+.hbar{position:sticky;bottom:0;z-index:3;overflow-x:auto;overflow-y:hidden;background:var(--soft);border-top:1px solid var(--line);border-radius:0 0 16px 16px}.hbar>div{height:1px}
+.hbar::-webkit-scrollbar{height:14px}.hbar::-webkit-scrollbar-thumb{background:var(--brand2);border-radius:9px;border:3px solid var(--soft)}.hbar::-webkit-scrollbar-thumb:hover{background:var(--brand)}
+@media(max-width:900px){.hbar{bottom:calc(62px + env(safe-area-inset-bottom))}}
 /* summary strip */
 .sum{display:grid;grid-template-columns:1.25fr 1fr 1.05fr;margin-bottom:16px;padding:14px 0}.sum>div{padding:0 18px;min-width:0}.sum>div+div{border-inline-start:1px solid var(--line)}
 .sum h2{font-size:13px;margin:0 0 6px;color:var(--muted)}.sum-a{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
@@ -183,7 +190,7 @@ tr[data-row]{cursor:pointer}tr[data-row]:hover td{background:var(--soft)}
   </div>
 </aside>
 <div class="scrim" id="scrim"></div>
-<div class="page" id="page">
+<div class="page" id="page" tabindex="-1">
 <header class="top">
   <button class="iconbtn menu signed-in hidden" id="menuBtn"><svg class="i"><use href="#i-menu"/></svg></button>
   <div><h1 id="pageTitle"></h1><p id="pageSub"></p></div>
@@ -414,7 +421,11 @@ function route(){
  const tab=view==="employee"?"employees":view==="type"?"documents":view;
  document.querySelectorAll(".bottombar [data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===tab));
  document.body.classList.remove("nav-open");
- if(moved)scrollTo(0,0);
+ if(moved){
+  scrollTo(0,0);$("page").scrollTo(0,0);
+  // So that Page Down and the arrow keys scroll the content, not the menu.
+  if(matchMedia("(min-width:901px)").matches)$("page").focus({preventScroll:true});
+ }
  if(openId&&history_.id!==openId)loadHistory().catch(fail);
  renderTitle();renderEmployee();renderType();
 }
@@ -450,6 +461,15 @@ $("scrim").addEventListener("click",()=>document.body.classList.remove("nav-open
 $("themeBtn").addEventListener("click",()=>{
  const dark=document.documentElement.dataset.theme!=="dark";
  document.documentElement.dataset.theme=dark?"dark":"light";localStorage.setItem("mdc_theme",dark?"dark":"light");
+});
+/* A second scrollbar for each wide table, always in view and moving together with it */
+document.querySelectorAll(".tablewrap").forEach(wrap=>{
+ const bar=document.createElement("div"),inner=document.createElement("div");
+ bar.className="hbar hidden";bar.tabIndex=-1;bar.setAttribute("aria-hidden","true");bar.append(inner);wrap.after(bar);
+ const follow=(from,to)=>from.addEventListener("scroll",()=>{if(Math.abs(to.scrollLeft-from.scrollLeft)>1)to.scrollLeft=from.scrollLeft});
+ follow(bar,wrap);follow(wrap,bar);
+ const fit=()=>{const wide=wrap.scrollWidth>wrap.clientWidth+1;bar.classList.toggle("hidden",!wide);if(wide){inner.style.width=wrap.scrollWidth+"px";bar.scrollLeft=wrap.scrollLeft}};
+ const watch=new ResizeObserver(fit);watch.observe(wrap);watch.observe(wrap.firstElementChild);
 });
 /* Tooltips for every chart mark, by mouse or keyboard focus */
 function tipFor(e){
