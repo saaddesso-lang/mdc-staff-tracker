@@ -268,6 +268,7 @@ tr[data-row]{cursor:pointer}tr[data-row]:hover td{background:var(--soft)}
       <div class="tablewrap"><table><thead><tr id="typeHead"></tr></thead><tbody id="typeRows"></tbody></table></div></div>
     <div id="typeEmpty" class="empty hidden" data-i18n="noRecords"></div>
   </section>
+  <section id="typeStaffView" class="hidden"></section>
   <section id="employeeView" class="hidden"></section>
   <section id="mineView" class="hidden"></section>
   <section id="updatesView" class="hidden"><div class="panel"><div class="panel-head"><h2 data-i18n="updates"></h2></div><div class="panel-body"><div class="list" id="changeList"></div></div></div></section>
@@ -401,25 +402,27 @@ function setView(view,id=null){
 }
 function route(){
  if(!me||authMode!==null)return;
- let [view,id]=location.hash.slice(1).split("/");
+ let [view,id,person]=location.hash.slice(1).split("/");
  if(!isAdmin())view="mine";
  else if(!VIEWS.includes(view)||view==="mine"||(view==="employee"&&!id)||(view==="type"&&!TYPES[id]))view="overview";
- const nextType=view==="type"?id:null,moved=view!==activeView||(view==="employee"&&id!==openId)||nextType!==typeId;
- activeView=view;openId=view==="employee"?id:null;
+ const nextType=view==="type"?id:null,nextOpen=(view==="employee"?id:view==="type"?person:null)||null,moved=view!==activeView||nextOpen!==openId||nextType!==typeId;
+ activeView=view;openId=nextOpen;
  if(nextType&&nextType!==typeId){$("typeSearch").value="";$("typeState").value="";$("typeSponsor").value=""}
  typeId=nextType;
- VIEWS.forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));
+ VIEWS.forEach(v=>$(v+"View").classList.toggle("hidden",v!==view||(v==="type"&&openId!==null)));
+ $("typeStaffView").classList.toggle("hidden",view!=="type"||openId===null);
  document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.view===(view==="employee"?"employees":view)&&(b.dataset.slug||null)===typeId));
  const tab=view==="employee"?"employees":view==="type"?"documents":view;
  document.querySelectorAll(".bottombar [data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===tab));
  document.body.classList.remove("nav-open");
  if(moved)scrollTo(0,0);
- if(view==="employee"&&history_.id!==openId)loadHistory().catch(fail);
+ if(openId&&history_.id!==openId)loadHistory().catch(fail);
  renderTitle();renderEmployee();renderType();
 }
 addEventListener("hashchange",route);
 function renderTitle(){
  if(authMode!==null){$("pageTitle").textContent=tr("appTitle");$("pageSub").textContent=tr("subtitle");return}
+ if(activeView==="type"&&openId){$("pageTitle").textContent=tr(TYPES[typeId].name);$("pageSub").textContent=clean(staff.find(x=>x._id===openId)?.["Name"]);return}
  if(activeView==="type"){$("pageTitle").textContent=tr(TYPES[typeId].name);$("pageSub").textContent=tr({qiwa:"qiwaSub",insurance:"insuranceSub"}[typeId]||"typeSub");return}
  const [t,s]={overview:["dashboard","dashSub"],employees:["employees","employeesSub"],documents:["allDocs","docsSub"],employee:["employeeDetails","employeesSub"],updates:["updates","updatesSub"],accounts:["accounts","accountsSub"],mine:["myRecord","subtitle"]}[activeView]||["dashboard","dashSub"];
  $("pageTitle").textContent=tr(t);$("pageSub").textContent=activeView==="employee"?clean(staff.find(x=>x._id===openId)?.["Name"]):tr(s);
@@ -435,13 +438,14 @@ document.addEventListener("click",e=>{
  const act=e.target.closest("[data-emp]");
  if(act){
   const i=staff.findIndex(s=>s._id===act.dataset.id);if(i<0)return;
-  if(act.dataset.emp==="open")setView("employee",act.dataset.id);
-  if(act.dataset.emp==="edit"){editEmployee(i);if(act.dataset.field)$("f_"+FIELDS.findIndex(f=>f[0]===act.dataset.field)).focus()}
+  if(act.dataset.emp==="open")openStaff(act.dataset.id,act.dataset.slug);
+  if(act.dataset.emp==="edit"){openModal(i,slugOf(act.dataset.field));if(act.dataset.field)$("f_"+FIELDS.findIndex(f=>f[0]===act.dataset.field)).focus()}
   if(act.dataset.emp==="delete")deleteEmployee(i);
   return;
  }
- const row=!e.target.closest("[data-file]")&&e.target.closest("[data-row]");if(row)setView("employee",row.dataset.row);
+ const row=!e.target.closest("[data-file]")&&e.target.closest("[data-row]");if(row)openStaff(row.dataset.row,row.dataset.slug);
 });
+function openStaff(id,slug){if(slug)setView("type",slug+"/"+id);else setView("employee",id)}
 ["menuBtn","moreBtn"].forEach(id=>$(id).addEventListener("click",()=>document.body.classList.toggle("nav-open")));
 $("scrim").addEventListener("click",()=>document.body.classList.remove("nav-open"));
 $("themeBtn").addEventListener("click",()=>{
@@ -515,13 +519,13 @@ function renderDashboard(){
  $("userName").textContent=name;$("userName").title=name;$("userAvatar").textContent=initials(name);$("userRole").textContent=me?tr(isAdmin()?"roleAdmin":"roleEmployee"):"";
 }
 function daysPill(days){return `<span class="pill ${docState(days)}">${days===null?tr("noDateLabel"):days<0?`${tr("expiredLabel")} · ${-days} ${tr("days")}`:`${days} ${tr("days")}`}</span>`}
-function docItem(d){return `<button class="item" data-emp="open" data-id="${escapeHtml(d.id)}"><span><strong>${escapeHtml(d.name)}</strong><small><bdi>${escapeHtml(d.doc)}</bdi> · <bdi>${formatDate(d.date)}</bdi> · <bdi>${escapeHtml(d.sponsor||"")}</bdi></small></span>${daysPill(d.days)}</button>`}
+function docItem(d){return `<button class="item" data-emp="open" data-slug="${slugOf(d.col)}" data-id="${escapeHtml(d.id)}"><span><strong>${escapeHtml(d.name)}</strong><small><bdi>${escapeHtml(d.doc)}</bdi> · <bdi>${formatDate(d.date)}</bdi> · <bdi>${escapeHtml(d.sponsor||"")}</bdi></small></span>${daysPill(d.days)}</button>`}
 const DOC_COLUMNS=[["red","expired"],["amber","due30"],["green","active"],["gray","noDate"]];
 // One document of one employee. The bar is the time left, measured against a year.
 function docCard({s,col,days},badge,extra,withFiles){
  const id=escapeHtml(s._id),na=clean(s[col])==="N/A",state=docState(days),share=days===null?0:Math.max(0,Math.min(100,Math.round(days/365*100)));
- return `<div class="ecard ${state}" data-row="${id}">
-  <span class="ec-top"><button class="linklike" data-emp="open" data-id="${id}"><bdi>${escapeHtml(s["Name"])}</bdi></button>${badge?`<em><bdi>${escapeHtml(badge)}</bdi></em>`:""}</span>
+ return `<div class="ecard ${state}" data-row="${id}" data-slug="${slugOf(col)}">
+  <span class="ec-top"><button class="linklike" data-emp="open" data-slug="${slugOf(col)}" data-id="${id}"><bdi>${escapeHtml(s["Name"])}</bdi></button>${badge?`<em><bdi>${escapeHtml(badge)}</bdi></em>`:""}</span>
   <span class="ec-sub">${[s["Sponsor"],s["Iqama No."],extra].filter(v=>clean(v)).map(v=>`<bdi>${escapeHtml(v)}</bdi>`).join(" · ")||"—"}</span>
   <span class="ec-bar"><i><u class="s-${state==="gray"?"track":state}" style="width:${share}%"></u></i></span>
   <span class="ec-foot"><span>${tr("date")}<br><b>${formatDate(s[col])}</b></span><span class="ec-pills">${na?`<span class="pill gray">${tr("notApplicable")}</span>`:daysPill(days)}${withFiles?"":(n=>n?`<span class="pill gray" title="${tr("files")}"><svg class="i"><use href="#i-clip"/></svg>${n}</span>`:"")(filesOf(s._id,slugOf(col)).length)}<button class="btn ghost small" data-emp="edit" data-field="${escapeHtml(col)}" data-id="${id}">${tr("edit")}</button></span></span>
@@ -594,10 +598,10 @@ function renderType(){
  $("typeHead").innerHTML=`<th class="sticky-s">${tr("name")}</th><th class="c-hide">${tr("iqama")}</th><th class="c-hide">${tr("sponsor")}</th><th class="c-hide">${tr("date")}</th><th>${tr("remaining")}</th>${t.extra.map(f=>`<th class="c-doc">${escapeHtml(lbl(f))}</th>`).join("")}<th>${tr("files")}</th><th class="sticky-e">${tr("actions")}</th>`;
  $("typeRows").innerHTML=shown.map(({s,days})=>{
   const id=escapeHtml(s._id);
-  return `<tr data-row="${id}"><td class="sticky-s"><div class="person"><div class="avatar">${escapeHtml(initials(s["Name"]))}</div><div class="pname"><button class="linklike" data-emp="open" data-id="${id}">${escapeHtml(s["Name"])}</button><div class="sub">${escapeHtml(s["Nationality"]||"")}</div></div></div></td>
+  return `<tr data-row="${id}" data-slug="${typeId}"><td class="sticky-s"><div class="person"><div class="avatar">${escapeHtml(initials(s["Name"]))}</div><div class="pname"><button class="linklike" data-emp="open" data-slug="${typeId}" data-id="${id}">${escapeHtml(s["Name"])}</button><div class="sub">${escapeHtml(s["Nationality"]||"")}</div></div></div></td>
    <td class="c-hide">${escapeHtml(s["Iqama No."]||"—")}</td><td class="c-hide" style="white-space:normal;min-width:110px">${escapeHtml(s["Sponsor"]||"—")}</td><td class="c-hide"><b>${formatDate(s[t.col])}</b></td>
    <td>${na(s)?`<span class="pill gray">${tr("notApplicable")}</span>`:daysPill(days)}<div class="sub m-only">${formatDate(s[t.col])}</div></td>${t.extra.map(f=>`<td class="c-doc">${DATE_COLS.includes(f)?formatDate(s[f]):`<bdi>${escapeHtml(clean(s[f])||"—")}</bdi>`}</td>`).join("")}<td>${fileSlot(s._id,typeId,true)}</td>
-   <td class="sticky-e"><div class="table-actions"><button class="btn ghost small" data-emp="edit" data-field="${escapeHtml(t.col)}" data-id="${id}">${tr("edit")}</button><button class="btn ghost small c-hide" data-emp="open" data-id="${id}">${tr("open")}</button></div></td></tr>`;
+   <td class="sticky-e"><div class="table-actions"><button class="btn ghost small" data-emp="edit" data-field="${escapeHtml(t.col)}" data-id="${id}">${tr("edit")}</button><button class="btn ghost small c-hide" data-emp="open" data-slug="${typeId}" data-id="${id}">${tr("open")}</button></div></td></tr>`;
  }).join("");
 }
 ["typeSearch","typeState","typeSponsor"].forEach(id=>$(id).addEventListener("input",renderType));
@@ -609,7 +613,25 @@ async function loadHistory(){
  const r=await rows(db.from("staff_changes").select("*").eq("staff_id",id).order("changed_at",{ascending:false}).limit(30));
  if(id===openId){history_={id,rows:r};renderEmployee()}
 }
+// One employee inside one section: that document only, never the others.
+function sectionPage(s,slug){
+ const t=TYPES[slug],id=escapeHtml(s._id),days=dayDiff(s[t.col]),na=clean(s[t.col])==="N/A",cols=[t.col,...t.extra];
+ const value=f=>DATE_COLS.includes(f)?formatDate(s[f]):`<bdi>${escapeHtml(clean(s[f])||"—")}</bdi>`;
+ const facts=list=>`<dl class="facts">${list.map(f=>`<div><dt>${escapeHtml(lbl(f))}</dt><dd>${value(f)}</dd></div>`).join("")}</dl>`;
+ const panel=(title,body)=>`<div class="panel"><div class="panel-head"><h2>${title}</h2></div><div class="panel-body">${body}</div></div>`;
+ const log=(history_.id===s._id?history_.rows:[]).filter(c=>c.action==="update").map(c=>({...c,changes:Object.fromEntries(Object.entries(c.changes||{}).filter(([k,v])=>k.startsWith("file_")?v[0]===slug:cols.some(f=>COLS[f]===k)))})).filter(c=>Object.keys(c.changes).length);
+ return `<p style="margin:0 0 14px"><button class="btn ghost small" data-view="type" data-slug="${slug}">${RTL()?"→":"←"} ${tr(t.name)}</button></p>
+ <div class="panel hero"><div class="avatar">${escapeHtml(initials(s["Name"]))}</div><div><h2>${escapeHtml(s["Name"])}</h2><span class="muted">${escapeHtml([s["Sponsor"],s["Nationality"]].map(clean).filter(Boolean).join(" · "))}</span></div>
+  <div class="acts"><button class="btn primary" data-emp="edit" data-field="${escapeHtml(t.col)}" data-id="${id}">${tr("edit")}</button></div></div>
+ <div class="docs"><div class="doc wide ${docState(days)}"><span>${escapeHtml(lbl(t.col))}</span><b>${formatDate(s[t.col])}</b>${na?`<span class="pill gray">${tr("notApplicable")}</span>`:daysPill(days)}${fileSlot(s._id,slug)}</div></div>
+ <div class="grid"><div class="stackcol">${t.extra.length?panel(tr(t.name),facts(t.extra)):""}${panel(tr("personal"),facts(["Name","Iqama No.","Sponsor","Nationality","Phone Number"]))}</div>
+ <div class="stackcol">${panel(tr("history"),`<div class="list">${log.map(c=>changeItem(c,true)).join("")||`<div class="empty">${tr("noUpdates")}</div>`}</div>`)}</div></div>`;
+}
 function renderEmployee(){
+ if(activeView==="type"&&openId){
+  const s=staff.find(x=>x._id===openId);
+  $("typeStaffView").innerHTML=s?sectionPage(s,typeId):`<div class="panel empty">${tr("noRecords")}</div>`;return;
+ }
  if(activeView==="mine"){
   const s=isAdmin()?null:staff[0];
   $("mineView").innerHTML=s?employeePage(s):`<div class="panel empty">${tr("notLinked")}</div>`;return;
@@ -783,28 +805,29 @@ function renderRows(){
 }
 function render(){renderTitle();setupFilters();renderTypeNav();renderDashboard();renderRows();renderDocuments();renderType();renderChanges();renderAccounts();renderEmployee()}
 function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2500)}
-function openModal(index=null){
+function openModal(index=null,slug=null){
  const s=index===null?{}:staff[index];
  editing=index===null?null:s;
- document.getElementById("modalTitle").textContent=index===null?tr("add"):tr("employeeDetails");
+ document.getElementById("modalTitle").textContent=index===null?tr("add"):slug?`${tr(TYPES[slug].name)} · ${clean(s["Name"])}`:tr("employeeDetails");
+ const only=slug&&[TYPES[slug].col,...TYPES[slug].extra];
  document.getElementById("formHint").textContent=index!==null&&isAdmin()?"":tr(isAdmin()?"addHint":"employeeHint");
  const form=document.getElementById("formFields");
- let html="";
+ let html=only?`<div class="formgrid">`:"";
  FIELDS.forEach(([field,type],idx)=>{
+  if(only&&!only.includes(field))return;
   if(idx===0||idx===1||idx===2||idx===3||idx===4||idx===5||idx===6||idx===7||idx===8||idx===9||idx===10||idx===11||idx===12||idx===13||idx===14||idx===15||idx===16||idx===17||idx===18||idx===19||idx===20||idx===21){
    const section=idx===0?"personal":idx===4?"documents":idx===17?"other":null;
-   if(section)html+=`<div class="form-section">${tr(section)}</div><div class="formgrid">`;
+   if(section&&!only)html+=`<div class="form-section">${tr(section)}</div><div class="formgrid">`;
    const raw=s[field]??"",locked=isAdmin()||EMPLOYEE_FIELDS.includes(field)?"":"disabled";
    const val=type==="date"?(parseDate(raw)?parseDate(raw).toISOString().slice(0,10):""):clean(raw);
    html+=`<div class="field"><label for="f_${idx}">${lbl(field)}</label>${type==="textarea"?`<textarea id="f_${idx}" name="f_${idx}" ${locked}>${escapeHtml(val)}</textarea>`:`<input id="f_${idx}" name="f_${idx}" type="${type}" ${locked} value="${escapeHtml(val)}" ${field==="Name"?"required":""} ${type==="number"?'step="1"':""} placeholder="${field==="Medical Insurance Status"?"YYYY-MM-DD or N/A":""}">`}</div>`;
-   if(idx===3||idx===16||idx===21)html+="</div>";
+   if(!only&&(idx===3||idx===16||idx===21))html+="</div>";
   }
  });
- form.innerHTML=html;
+ form.innerHTML=html+(only?"</div>":"");
  document.getElementById("employeeModal").classList.add("open");
 }
 function closeModal(){document.getElementById("employeeModal").classList.remove("open")}
-function editEmployee(i){openModal(i)}
 function addEmployee(){openModal(null)}
 // Only fields the user actually changed, so two people editing one record do not undo each other.
 function formChanges(){
