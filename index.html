@@ -855,12 +855,14 @@ function packSlot(s){
 // What the ZIP holds, with a button to add what is missing. An added file is kept with its own document.
 function packPanel(s){
  const id=escapeHtml(s._id),gap=packFieldsMissing(s);
- const line=(title,ok,text,more="")=>`<div class="file"><b>${escapeHtml(title)}</b><span class="pill ${ok}">${text}</span>${more}</div>`;
+ const line=(title,ok,text,more="")=>`<div class="file"><b style="min-width:90px">${escapeHtml(title)}</b><span class="pill ${ok}">${text}</span>${more}</div>`;
+ // The expiry date recorded for the document, beside its file
+ const expiry=kind=>{const col=TYPES[kind]?.col;return !col||!packNeeds(s,kind)?"":`<span class="pack-date">${clean(s[col])?`${tr("date")}: <b>${formatDate(s[col])}</b> `:""}${docPill(s,col)}</span>`};
  return `<div class="files" style="margin:0;padding:0;border:0">${PACK.map(([kind,,k])=>{
   const list=filesOf(s._id,kind),busyNow=uploading.has(s._id+kind);
-  if(list.length)return line(tr(k),"green","✓",kind==="photo"?"":`<small>${list.map(f=>`<bdi>${escapeHtml(f.file_name)}</bdi>`).join(RTL()?"، ":", ")}</small>`);
+  if(list.length)return line(tr(k),"green","✓",kind==="photo"?"":`${expiry(kind)}<small>${list.map(f=>`<bdi>${escapeHtml(f.file_name)}</bdi>`).join(RTL()?"، ":", ")}</small>`);
   if(!packNeeds(s,kind))return line(tr(k),"gray",tr("noNeed"));
-  return line(tr(k),"red",tr("packMissing"),isAdmin()?`<button class="btn ghost small" data-file="${kind==="photo"?"photo":"add"}" data-staff="${id}" data-kind="${kind}" ${busyNow?"disabled":""}>${tr(busyNow?"uploading":kind==="photo"?"addPhoto":"addFile")}</button>`:"");
+  return line(tr(k),"red",tr("packMissing"),expiry(kind)+(isAdmin()?`<button class="btn ghost small" data-file="${kind==="photo"?"photo":"add"}" data-staff="${id}" data-kind="${kind}" ${busyNow?"disabled":""}>${tr(busyNow?"uploading":kind==="photo"?"addPhoto":"addFile")}</button>`:""));
  }).join("")}${line(tr("packSheet"),gap.length?"red":"green",gap.length?`${tr("packMissing")}: ${gap.map(escapeHtml).join(RTL()?"، ":", ")}`:"✓")}</div>`;
 }
 const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
